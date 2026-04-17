@@ -1,5 +1,5 @@
 #ifndef KERNELMEMORY_GESTOR_H
-#define KERNELSCHEDULER_GESTOR_H
+#define KERNELMEMORY_GESTOR_H
 
 #include <commons/log.h>
 #include <commons/config.h>
