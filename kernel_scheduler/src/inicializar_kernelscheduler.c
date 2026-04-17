@@ -1,9 +1,9 @@
 #include "inicializar_kernelscheduler.h"
 
-void inicializar_kernelscheduler()
+void inicializar_kernelscheduler(char *archivo_config)
 {
     inicializar_logs();
-    inicializar_config();
+    inicializar_config(archivo_config);
 }
 
 void inicializar_logs()
@@ -12,9 +12,9 @@ void inicializar_logs()
     kernelscheduler_debug_logger = log_create("kernelscheduler.log", "CL_LOG", true, LOG_LEVEL_DEBUG);
 }
 
-void inicializar_config()
+void inicializar_config(char *archivo_config)
 {
-    kernelscheduler_config = config_create("./src/config/kernelscheduler.config");
+    kernelscheduler_config = config_create(archivo_config);
     LOG_LEVEL = config_get_string_value(kernelscheduler_config, "LOG_LEVEL");
     PLANIFICATION_ALGORITHM = config_get_string_value(kernelscheduler_config, "PLANIFICATION_ALGORITHM");
     QUEUES_ALGORITHMS = config_get_string_value(kernelscheduler_config, "QUEUES_ALGORITHMS");

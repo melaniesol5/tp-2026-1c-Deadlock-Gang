@@ -1,13 +1,19 @@
 #include "kernelscheduler.h"
 
-int main()
+int main(int argc, char *argv[])
 {
-    inicializar_kernelscheduler();
-    //conexiones
-    while (true)
-    {
-        // Aquí iría la lógica principal de la CPU
+     if (argc < 3) {
+        fprintf(stderr, "Uso: %s [archivo_config] [path_proceso_inicial]\n", argv[0]);
+        exit(EXIT_FAILURE);
     }
 
+    inicializar_kernelscheduler(argv[1]);
+    char *path_proceso_inicial = argv[2];
+    socket_kernel_memory = crear_conexion(IP_KERNEL_MEMORY, PUERTO_KERNEL_MEMORY);
+    if (socket_kernel_memory == -1) {
+        log_error(kernelscheduler_logger, "No se pudo conectar con Kernel Memory");
+        exit(EXIT_FAILURE);
+    }
+    log_info(kernelscheduler_logger, "## Conectado a Kernel Memory");
     return 0;
 }

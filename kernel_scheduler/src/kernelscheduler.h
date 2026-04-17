@@ -7,5 +7,15 @@
 t_config* kernelscheduler_config;
 t_log* kernelscheduler_logger;
 t_log* kernelscheduler_debug_logger;
+char* LOG_LEVEL;
+char* PLANIFICATION_ALGORITHM;
+char* QUEUES_ALGORITHMS;
+char* RR_QUANTUM;
+char* QUEUE_PREEMPTION;
+char* SUSPENSION_TIMEOUT;
+char* IP_KERNEL_MEMORY;
+char* PUERTO_KERNEL_MEMORY;
+char* PUERTO_ESCUCHA;
 
+int socket_kernel_memory
 #endif
