@@ -17,7 +17,7 @@ extern int COMPACTION_DELAY;
 extern char* SCRIPTS_BASEPATH;
 extern char* PUERTO_ESCUCHA;
 
-int server_kernel_memory;
+extern int server_kernel_memory;
 
 
 #endif
