@@ -1,6 +1,7 @@
 #include <commons/log.h>
 #include <sys/socket.h>
 #include <netdb.h>
+#include <string.h>
 
 int crear_conexion(char *ip, char *puerto);
 int iniciar_servidor(char *puerto, t_log *un_log, char *mensaje_server);
