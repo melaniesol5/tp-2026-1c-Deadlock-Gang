@@ -14,6 +14,7 @@ extern char ALLOCATION_STRATEGY;
 extern int INSTRUCTION_DELAY;
 extern int COMPACTION_DELAY;
 extern char SCRIPTS_BASEPATH;
+extern char* PUERTO_ESCUCHA;
 
 
 #endif
