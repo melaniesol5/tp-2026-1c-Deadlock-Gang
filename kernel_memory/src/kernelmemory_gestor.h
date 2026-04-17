@@ -1,5 +1,5 @@
 #ifndef KERNELMEMORY_GESTOR_H
-#define KERNELSCHEDULER_GESTOR_H
+#define KERNELMEMORY_GESTOR_H
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -19,9 +19,9 @@ extern int SEGMENT_MAX_SIZE;
 extern char* ALLOCATION_STRATEGY;
 extern int INSTRUCTION_DELAY;
 extern int COMPACTION_DELAY;
-extern char SCRIPTS_BASEPATH;
-extern int QUANTUM;
+extern char* SCRIPTS_BASEPATH;
 extern char* PUERTO_ESCUCHA;
 
-
+extern int socket_kernel_memory;
+extern int server_kernel_memory;
 #endif
