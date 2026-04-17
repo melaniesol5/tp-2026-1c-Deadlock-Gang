@@ -1,4 +1,5 @@
 #include "inicializar_kernelscheduler.h"
+#include "kernelscheduler.h" 
 
 void inicializar_kernelscheduler(char *archivo_config)
 {
@@ -21,4 +22,7 @@ void inicializar_config(char *archivo_config)
     RR_QUANTUM = config_get_string_value(kernelscheduler_config, "RR_QUANTUM");
     QUEUE_PREEMPTION = config_get_string_value(kernelscheduler_config, "QUEUE_PREEMPTION");
     SUSPENSION_TIMEOUT = config_get_string_value(kernelscheduler_config, "SUSPENSION_TIMEOUT");
+    IP_KERNEL_MEMORY = config_get_string_value(kernelscheduler_config, "IP_KERNEL_MEMORY");
+    PUERTO_KERNEL_MEMORY = config_get_string_value(kernelscheduler_config, "PUERTO_KERNEL_MEMORY");
+    PUERTO_ESCUCHA = config_get_string_value(kernelscheduler_config, "PUERTO_ESCUCHA");
 }
