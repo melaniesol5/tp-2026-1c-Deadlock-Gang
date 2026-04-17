@@ -1,0 +1,25 @@
+#ifndef KERNELMEMORY_GESTOR_H
+#define KERNELSCHEDULER_GESTOR_H
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <commons/string.h>
+#include <commons/log.h>
+#include <commons/config.h>
+#include "utils/utils.h"
+
+extern t_log* kernel_memory_debug_logger;
+extern t_log* kernel_memory_logger;
+extern t_config* kernel_memory_config;
+
+
+extern char* log_lvl;
+extern int* SEGMENT_MAX_SIZE;
+extern char* ALLOCATION_STRATEGY;
+extern int* INSTRUCTION_DELAY;
+extern int* COMPACTION_DELAY;
+extern char* SCRIPTS_BASEPATH;
+
+
+#endif
