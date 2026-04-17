@@ -1,7 +1,7 @@
 #ifndef KERNELMEMORY_GESTOR_H
 #define KERNELSCHEDULER_GESTOR_H
 
-#include "kernelscheduler_gestor.h"
+#include "kernelmemory_gestor.h"
 #include "inicializar_kernelmemory.h"
 
 extern t_log* kernel_memory_debug_logger;
