@@ -1,0 +1,24 @@
+#include "inicializar_kernelscheduler.h"
+
+void inicializar_kernelscheduler()
+{
+    inicializar_logs();
+    inicializar_config();
+}
+
+void inicializar_logs()
+{
+    kernelscheduler_logger = log_create("kernelscheduler.log", "CL_LOG", true, LOG_LEVEL_INFO);
+    kernelscheduler_debug_logger = log_create("kernelscheduler.log", "CL_LOG", true, LOG_LEVEL_DEBUG);
+}
+
+void inicializar_config()
+{
+    kernelscheduler_config = config_create("./src/config/kernelscheduler.config");
+    LOG_LEVEL = config_get_string_value(kernelscheduler_config, "LOG_LEVEL");
+    PLANIFICATION_ALGORITHM = config_get_string_value(kernelscheduler_config, "PLANIFICATION_ALGORITHM");
+    QUEUES_ALGORITHMS = config_get_string_value(kernelscheduler_config, "QUEUES_ALGORITHMS");
+    RR_QUANTUM = config_get_string_value(kernelscheduler_config, "RR_QUANTUM");
+    QUEUE_PREEMPTION = config_get_string_value(kernelscheduler_config, "QUEUE_PREEMPTION");
+    SUSPENSION_TIMEOUT = config_get_string_value(kernelscheduler_config, "SUSPENSION_TIMEOUT");
+}
