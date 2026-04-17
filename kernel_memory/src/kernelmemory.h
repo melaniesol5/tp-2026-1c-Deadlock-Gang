@@ -4,20 +4,20 @@
 #include "kernelmemory_gestor.h"
 #include "inicializar_kernelmemory.h"
 
-extern t_log* kernel_memory_debug_logger;
-extern t_log* kernel_memory_logger;
-extern t_config* kernel_memory_config;
+t_log* kernel_memory_debug_logger;
+t_log* kernel_memory_logger;
+t_config* kernel_memory_config;
 
 
-extern char* log_lvl;
-extern int SEGMENT_MAX_SIZE;
-extern char* ALLOCATION_STRATEGY;
-extern int INSTRUCTION_DELAY;
-extern int COMPACTION_DELAY;
-extern char* SCRIPTS_BASEPATH;
-extern char* PUERTO_ESCUCHA;
+char* log_lvl;
+int SEGMENT_MAX_SIZE;
+char* ALLOCATION_STRATEGY;
+int INSTRUCTION_DELAY;
+int COMPACTION_DELAY;
+char* SCRIPTS_BASEPATH;
+char* PUERTO_ESCUCHA;
 
-extern int server_kernel_memory;
+int server_kernel_memory;
 
 
 #endif
