@@ -9,11 +9,11 @@ extern t_config* kernel_memory_config;
 
 
 extern char* log_lvl;
-extern int* SEGMENT_MAX_SIZE;
-extern char* ALLOCATION_STRATEGY;
-extern int* INSTRUCTION_DELAY;
-extern int* COMPACTION_DELAY;
-extern char* SCRIPTS_BASEPATH;
+extern int SEGMENT_MAX_SIZE;
+extern char ALLOCATION_STRATEGY;
+extern int INSTRUCTION_DELAY;
+extern int COMPACTION_DELAY;
+extern char SCRIPTS_BASEPATH;
 
 
 #endif
