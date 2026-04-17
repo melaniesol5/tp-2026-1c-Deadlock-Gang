@@ -1,8 +1,7 @@
-#ifndef KERNELMEMORY_GESTOR_H
-#define KERNELMEMORY_GESTOR_H
+#ifndef KERNELMEMORY_H
+#define KERNELMEMORY_H
 
-#include <commons/log.h>
-#include <commons/config.h>
+#include "kernelmemory_gestor.h"
 #include "inicializar_kernelmemory.h"
 
 extern t_log* kernel_memory_debug_logger;
