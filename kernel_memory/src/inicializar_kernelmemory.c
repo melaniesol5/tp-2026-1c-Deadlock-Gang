@@ -1,4 +1,5 @@
 #include "inicializar_kernelmemory.h"
+#include "kernelmemory_gestor.h" 
 
 void inicializar_kernelmemory(char *archivo_config)
 {
