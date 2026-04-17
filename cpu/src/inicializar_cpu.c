@@ -14,6 +14,6 @@ void inicializar_logs()
 
 void inicializar_config()
 {
-    cpu_config = config_create("./src/cpu.config");
+    cpu_config = config_create("./src/config/cpu.config");
     LOG_LEVEL = config_get_string_value(cpu_config, "LOG_LEVEL");
 }
