@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/socket.h>
 #include <commons/string.h>
 #include <commons/log.h>
 #include <commons/config.h>
@@ -22,12 +23,11 @@ extern char* PUERTO_KERNEL_MEMORY;
 extern char* PUERTO_ESCUCHA;
 
 // sockets
+extern int socket_kernel_memory;
 
 // variables globales
 extern t_config* kernelscheduler_config;
 extern t_log* kernelscheduler_logger;
 extern t_log* kernelscheduler_debug_logger;
-
-extern int socket_kernel_memory;
 
 #endif
