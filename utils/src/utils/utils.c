@@ -25,7 +25,7 @@ int crear_conexion(char *ip, char *puerto)
 	return socket_cliente;
 }
 
-void handshake_cliente(int socket_cliente)
+void handshake_cliente(int socket_cliente, t_log *logger)
 {
 	int32_t handshake = 1;
 	int32_t resultOk = 0;
@@ -36,11 +36,11 @@ void handshake_cliente(int socket_cliente)
 
 	if(handshake == 1)
 	{
-		log_info(io_logger, "Handshake exitoso");
+		log_info(logger, "Handshake exitoso");
 	}
 	else
 	{
-		log_error(io_logger, "Handshake fallido");
+		log_error(logger, "Handshake fallido");
 	}
 }
 
