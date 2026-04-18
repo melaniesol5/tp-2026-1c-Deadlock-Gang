@@ -3,6 +3,7 @@
 
 #include "kernelscheduler_gestor.h"
 #include "inicializar_kernelscheduler.h"
+#include "kernelscheduler_io.h"
 
 // variables globales
 t_config* kernelscheduler_config;
