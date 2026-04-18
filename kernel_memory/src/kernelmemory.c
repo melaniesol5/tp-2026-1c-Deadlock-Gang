@@ -29,20 +29,26 @@ int main(int argc, char *argv[])
     pthread_create(&hilo_swap, NULL, aceptar_conexion_swap, NULL);
     pthread_join(hilo_swap, NULL);
     
-    
-    void *aceptar_conexiones_swap(void *socket)
-    {
+    return 0;
+}
+
+void* aceptar_conexion_scheduler(void* arg) { return NULL; }
+void* aceptar_conexiones_cpu(void* arg) { return NULL; }
+void* aceptar_conexiones_memory_stick(void* arg) { return NULL; }
+void* atender_swap(void* arg) { return NULL; }
+
+void* aceptar_conexion_swap(void* arg)
+{
     while (1)
     {
         int *socket_cliente_swap = malloc(sizeof(int));
-        *socket_cliente_swap = esperar_cliente(server_master, master_logger, "swap");
+        *socket_cliente_swap = esperar_cliente(server_kernel_memory, kernel_memory_logger, "swap");
         handshake_servidor(*socket_cliente_swap);
 
         pthread_t hilo_swap;
-        pthread_create(&hilo_swap, NULL, (void *)atender_swap, socket_cliente_swap);
+        pthread_create(&hilo_swap, NULL, atender_swap, socket_cliente_swap);
         pthread_detach(hilo_swap);
     }
     return NULL;
-    }
 
 }

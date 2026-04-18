@@ -1,11 +1,10 @@
 #ifndef MEMORYSTICK_H
 #define MEMORYSTICK_H
 
+#include "memorystick_gestor.h"
 #include "inicializar_memorystick.h"
 
-// variables globales
-t_config* memorystick_config;
-t_log* memorystick_logger;
-t_log* memorystick_debug_logger;
+void* atender_cpu(void* arg);
+void* aceptar_conexiones_cpu(void* arg); 
 
 #endif
