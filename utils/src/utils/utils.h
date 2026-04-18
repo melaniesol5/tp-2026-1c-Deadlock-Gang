@@ -1,9 +1,8 @@
-#ifndef UTILS_H_
-#define UTILS_H_
+#include <commons/log.h>
+#include <sys/socket.h>
+#include <netdb.h>
+#include <string.h>
 
-#include <stdlib.h>
-#include <stdio.h>
-
-void saludar(char* quien);
-
-#endif
+int crear_conexion(char *ip, char *puerto);
+int iniciar_servidor(char *puerto, t_log *un_log, char *mensaje_server);
+int esperar_cliente(int socket_servidor, t_log *un_log, char *mensaje);
