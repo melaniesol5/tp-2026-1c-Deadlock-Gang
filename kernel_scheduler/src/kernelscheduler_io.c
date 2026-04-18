@@ -9,3 +9,13 @@ void *aceptar_conexion_io(void *arg) {
         pthread_create(&hilo_io, NULL, atender_io, socket_cliente_io);
         pthread_detach(hilo_io);
     }
+}
+void *atender_io(void *arg) {
+    int socket = *(int *)arg;
+    free(arg);
+
+    while(1) {
+    }
+
+    return NULL;
+}
