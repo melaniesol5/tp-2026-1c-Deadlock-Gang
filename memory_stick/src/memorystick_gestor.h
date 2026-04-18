@@ -23,7 +23,7 @@ extern char* PUERTO_KERNEL_MEMORY;
 extern t_config* memorystick_config;
 extern t_log* memorystick_logger;
 extern t_log* memorystick_debug_logger;
-extern int server_master;
+extern int server_memory_stick;
 extern void* memoria_princial;
 extern int conexion_kernel_memory;
 
