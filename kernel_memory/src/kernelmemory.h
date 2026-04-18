@@ -9,7 +9,7 @@ t_log* kernel_memory_logger;
 t_config* kernel_memory_config;
 
 
-char* log_lvl;
+char* LOG_LEVEL;
 int SEGMENT_MAX_SIZE;
 char* ALLOCATION_STRATEGY;
 int INSTRUCTION_DELAY;

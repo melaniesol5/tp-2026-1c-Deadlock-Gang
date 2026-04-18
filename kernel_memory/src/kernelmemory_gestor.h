@@ -14,7 +14,7 @@ extern t_log* kernel_memory_logger;
 extern t_config* kernel_memory_config;
 
 
-extern char* log_lvl;
+extern char* LOG_LEVEL;
 extern int SEGMENT_MAX_SIZE;
 extern char* ALLOCATION_STRATEGY;
 extern int INSTRUCTION_DELAY;

@@ -16,7 +16,7 @@ void inicializar_logs()
 void inicializar_config(char *archivo_config)
 {
     kernel_memory_config = config_create(archivo_config);
-    log_lvl = config_get_string_value(kernel_memory_config, "LOG_LEVEL");
+    LOG_LEVEL = config_get_string_value(kernel_memory_config, "LOG_LEVEL");
     SEGMENT_MAX_SIZE = config_get_int_value(kernel_memory_config, "SEGMENT_MAX_SIZE");
     ALLOCATION_STRATEGY = config_get_string_value(kernel_memory_config, "ALLOCATION_STRATEGY");
     INSTRUCTION_DELAY = config_get_int_value(kernel_memory_config, "INSTRUCTION_DELAY");
