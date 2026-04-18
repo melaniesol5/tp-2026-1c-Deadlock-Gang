@@ -1,5 +1,7 @@
 #include "inicializar_cpu.h"
 
+char* LOG_LEVEL;
+
 void inicializar_cpu()
 {
     inicializar_logs();
