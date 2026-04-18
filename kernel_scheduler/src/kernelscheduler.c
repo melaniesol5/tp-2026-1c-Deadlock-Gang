@@ -15,5 +15,9 @@ int main(int argc, char *argv[])
         exit(EXIT_FAILURE);
     }
     log_info(kernelscheduler_logger, "## Conectado a Kernel Memory");
+    server_kernel_scheduler = iniciar_servidor(PUERTO_ESCUCHA, kernelscheduler_logger, "Kernel Scheduler escuchando");
+    pthread_t hilo_io;
+    pthread_create(&hilo_io, NULL, aceptar_conexion_io, NULL);
+    pthread_join(hilo_io, NULL);
     return 0;
 }
