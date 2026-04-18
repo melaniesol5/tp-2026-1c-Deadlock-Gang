@@ -17,4 +17,7 @@ void inicializar_config()
     memorystick_config = config_create("./src/config/memorystick.config");
     LOG_LEVEL = config_get_string_value(memorystick_config, "LOG_LEVEL");
     MEMORY_DELAY = config_get_int_value(memorystick_config, "MEMORY_DELAY");
+    PUERTO_ESCUCHA = config_get_string_value(memorystick_config, "PUERTO_ESCUCHA");
+    IP_KERNEL_MEMORY = config_get_string_value(memorystick_config, "IP_KERNEL_MEMORY");
+    PUERTO_KERNEL_MEMORY = config_get_string_value(memorystick_config, "PUERTO_KERNEL_MEMORY");
 }
