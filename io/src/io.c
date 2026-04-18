@@ -16,5 +16,6 @@ int main(int argc, char *argv[]) {
 
     while(1) {
     }
-
+    log_destroy(io_logger);
+    config_destroy(io_config);
     return 0;
