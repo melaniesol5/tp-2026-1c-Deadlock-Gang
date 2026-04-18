@@ -29,5 +29,6 @@ extern t_log* kernelscheduler_logger;
 extern t_log* kernelscheduler_debug_logger;
 
 extern int socket_kernel_memory;
+extern int server_kernel_scheduler;
 
 #endif

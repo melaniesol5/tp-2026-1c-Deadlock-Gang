@@ -19,4 +19,5 @@ char* PUERTO_KERNEL_MEMORY;
 char* PUERTO_ESCUCHA;
 
 int socket_kernel_memory;
+int server_kernel_scheduler;
 #endif
