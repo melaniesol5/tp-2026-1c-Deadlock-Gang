@@ -29,18 +29,17 @@ void handshake_cliente(int socket_cliente, t_log *logger)
 {
 	int32_t handshake = 1;
 	int32_t resultOk = 0;
-	int32_t resultError = -1;
 
 	send(socket_cliente, &handshake, sizeof(int32_t), 0);
 	recv(socket_cliente, &handshake, sizeof(int32_t), MSG_WAITALL);
 
-	if(handshake == 1)
+	if(handshake == resultOk)
 	{
-		log_info(logger, "Handshake exitoso");
+		log_info(logger, "Handshake cliente exitoso");
 	}
 	else
 	{
-		log_error(logger, "Handshake fallido");
+		log_error(logger, "Handshake cliente fallido");
 	}
 }
 
@@ -92,11 +91,11 @@ int iniciar_servidor(char *puerto, t_log *un_log, char *mensaje_server)
 void handshake_servidor(int socket_conexion)
 {
 	int32_t handshake;
-	int32_t resultOk = 0;
+	int32_t resultOk = 1;
 	int32_t resultError = -1;
 
 	recv(socket_conexion, &handshake, sizeof(int32_t), MSG_WAITALL);
-	if (handshake == 1)
+	if (handshake == resultOk)
 	{
 		send(socket_conexion, &resultOk, sizeof(int32_t), 0);
 	}
