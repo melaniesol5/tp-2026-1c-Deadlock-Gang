@@ -89,7 +89,7 @@ int iniciar_servidor(char *puerto, t_log *un_log, char *mensaje_server)
     return socket_servidor;
 }
 
-void handshake_servidor(int socket_cliente)
+void handshake_servidor(int socket_conexion)
 {
 	int32_t handshake;
 	int32_t resultOk = 0;
