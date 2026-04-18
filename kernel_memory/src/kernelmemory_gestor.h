@@ -13,6 +13,9 @@ extern t_log* kernel_memory_debug_logger;
 extern t_log* kernel_memory_logger;
 extern t_config* kernel_memory_config;
 
+//  OP codes SWAP
+#define OP_ESCRITURA_BLOQUE 1
+#define OP_LECTURA_BLOQUE 2
 
 extern char* LOG_LEVEL;
 extern int SEGMENT_MAX_SIZE;

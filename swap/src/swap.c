@@ -4,10 +4,8 @@ int main()
 {
     inicializar_swap();
     //conexiones
-    while (true)
-    {
-        // Aquí iría la lógica principal de la CPU
-    }
+    conectar_a_kernel_memory();
+    escuchar_operaciones();
 
     return 0;
 }

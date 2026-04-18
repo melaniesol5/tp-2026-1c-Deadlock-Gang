@@ -1,9 +1,11 @@
+#include <unistd.h>
 #include "inicializar_swap.h"
 
 void inicializar_swap()
 {
     inicializar_logs();
     inicializar_config();
+    inicializar_swap_file();
 }
 
 void inicializar_logs()
@@ -19,4 +21,13 @@ void inicializar_config()
     SWAP_FILE_PATH = config_get_string_value(swap_config, "SWAP_FILE_PATH");
     SWAP_FILE_SIZE = config_get_int_value(swap_config, "SWAP_FILE_SIZE");
     BLOCK_SIZE = config_get_int_value(swap_config, "BLOCK_SIZE");
+    KERNEL_MEMORY_IP   = config_get_string_value(swap_config, "KERNEL_MEMORY_IP");
+    KERNEL_MEMORY_PORT = config_get_string_value(swap_config, "KERNEL_MEMORY_PORT");
+}
+
+void inicializar_swap_file()
+{
+    FILE* f = fopen(SWAP_FILE_PATH, "ab");
+    fclose(f);
+    truncate(SWAP_FILE_PATH, SWAP_FILE_SIZE);
 }
