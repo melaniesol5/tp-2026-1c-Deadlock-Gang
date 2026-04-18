@@ -7,16 +7,21 @@
 #include <commons/string.h>
 #include <commons/log.h>
 #include <commons/config.h>
-#include <utils/utils.h>
+#include "utils/utils.h"
 
-// archivos de configuracion
+extern t_log* kernel_memory_debug_logger;
+extern t_log* kernel_memory_logger;
+extern t_config* kernel_memory_config;
+
+
 extern char* LOG_LEVEL;
+extern int SEGMENT_MAX_SIZE;
+extern char* ALLOCATION_STRATEGY;
+extern int INSTRUCTION_DELAY;
+extern int COMPACTION_DELAY;
+extern char* SCRIPTS_BASEPATH;
+extern char* PUERTO_ESCUCHA;
 
-// sockets
-
-// variables globales
-extern t_config* kernelmemory_config;
-extern t_log* kernelmemory_logger;
-extern t_log* kernelmemory_debug_logger;
-
+extern int socket_kernel_memory;
+extern int server_kernel_memory;
 #endif

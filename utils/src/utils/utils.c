@@ -24,3 +24,43 @@ int crear_conexion(char *ip, char *puerto)
 
 	return socket_cliente;
 }
+
+int esperar_cliente(int socket_servidor, t_log *un_log, char *mensaje)
+{
+    struct sockaddr_in dir_cliente;
+    socklen_t tam_dir = sizeof(struct sockaddr_in);
+
+    int socket_cliente = accept(socket_servidor, (struct sockaddr*) &dir_cliente, &tam_dir);
+    log_trace(un_log, "Cliente conectado: %s", mensaje);
+
+    return socket_cliente;
+}
+
+int iniciar_servidor(char *puerto, t_log *un_log, char *mensaje_server)
+{
+    int socket_servidor;
+    struct addrinfo hints, *servinfo;
+
+    memset(&hints, 0, sizeof(hints));
+    hints.ai_family = AF_INET;
+    hints.ai_socktype = SOCK_STREAM;
+    hints.ai_flags = AI_PASSIVE;
+
+    getaddrinfo(NULL, puerto, &hints, &servinfo);
+
+    socket_servidor = socket(servinfo->ai_family,
+                             servinfo->ai_socktype,
+                             servinfo->ai_protocol);
+
+    int opt = 1;
+    setsockopt(socket_servidor, SOL_SOCKET, SO_REUSEPORT, &opt, sizeof(opt));
+    setsockopt(socket_servidor, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
+
+    bind(socket_servidor, servinfo->ai_addr, servinfo->ai_addrlen);
+    listen(socket_servidor, SOMAXCONN);
+
+    freeaddrinfo(servinfo);
+    log_trace(un_log, "Server: %s", mensaje_server);
+
+    return socket_servidor;
+}

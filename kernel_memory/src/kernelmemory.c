@@ -13,6 +13,7 @@ int main(int argc, char *argv[])
     server_kernel_memory = iniciar_servidor(PUERTO_ESCUCHA, kernel_memory_logger, "Kernel Memory escuchando");
     log_info(kernel_memory_logger, "## Kernel Memory: servidor iniciado");
 
+<<<<<<< HEAD
    pthread_t hilo_scheduler;
     pthread_create(&hilo_scheduler, NULL, aceptar_conexion_scheduler, NULL);
     pthread_detach(hilo_scheduler);
@@ -29,5 +30,13 @@ int main(int argc, char *argv[])
     pthread_create(&hilo_swap, NULL, aceptar_conexion_swap, NULL);
     pthread_join(hilo_swap, NULL);
     
+=======
+    // Esperar conexión del Scheduler
+    int *socket_scheduler = malloc(sizeof(int));
+    *socket_scheduler = esperar_cliente(server_kernel_memory, kernel_memory_logger, "Kernel Scheduler");
+    log_info(kernel_memory_logger, "## Kernel Scheduler Conectado - FD del socket: %d", *socket_scheduler);
+
+    free(socket_scheduler);
+>>>>>>> feature/config-kernel
     return 0;
 }
