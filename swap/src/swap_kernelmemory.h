@@ -8,4 +8,5 @@ void atender_kernel_memory();
 void atender_escritura();
 void atender_lectura();
 
+
 #endif
