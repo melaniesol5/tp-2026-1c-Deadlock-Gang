@@ -32,6 +32,7 @@ void handshake_cliente(int socket_cliente, t_log *logger)
 
 	send(socket_cliente, &handshake, sizeof(int32_t), 0);
 	recv(socket_cliente, &handshake, sizeof(int32_t), MSG_WAITALL);
+	printf("handshake recibido: %d\n", handshake);
 
 	if(handshake == resultOk)
 	{
@@ -95,6 +96,7 @@ void handshake_servidor(int socket_conexion)
 	int32_t resultError = -1;
 
 	recv(socket_conexion, &handshake, sizeof(int32_t), MSG_WAITALL);
+	printf("handshake recibido en servidor: %d\n", handshake);
 	if (handshake == resultOk)
 	{
 		send(socket_conexion, &resultOk, sizeof(int32_t), 0);
