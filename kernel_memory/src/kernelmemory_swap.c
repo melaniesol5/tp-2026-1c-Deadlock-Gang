@@ -13,6 +13,8 @@ void* atender_swap(void* arg)
     int32_t block_size, swap_size;
     recv(socket_swap, &block_size, sizeof(int32_t), MSG_WAITALL);
     recv(socket_swap, &swap_size,  sizeof(int32_t), MSG_WAITALL);   
+    
+    SWAP_BLOCK_SIZE = block_size;
 
     log_info(kernel_memory_logger, "## SWAP conectado - BLOCK_SIZE: %d, SWAP_SIZE: %d",
              block_size, swap_size);    
@@ -33,7 +35,7 @@ void swap_escribir_bloque(int socket_swap, int32_t num_bloque, void* datos)
     send(socket_swap, &num_bloque, sizeof(int32_t), 0);
 
     // 3. Mandar contenido (tamaño = BLOCK_SIZE, definido en config)
-    send(socket_swap, datos, BLOCK_SIZE, 0);
+    send(socket_swap, datos, SWAP_BLOCK_SIZE, 0);
 
     // 4. Esperar confirmación
     int32_t confirmacion;
@@ -56,5 +58,5 @@ void swap_leer_bloque(int socket_swap, int32_t num_bloque, void* buffer_salida)
     send(socket_swap, &num_bloque, sizeof(int32_t), 0);
 
     // 3. Recibir los bytes del bloque
-    recv(socket_swap, buffer_salida, BLOCK_SIZE, MSG_WAITALL);
+    recv(socket_swap, buffer_salida, SWAP_BLOCK_SIZE, MSG_WAITALL);
 }

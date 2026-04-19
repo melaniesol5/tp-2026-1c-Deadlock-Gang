@@ -2,10 +2,6 @@
 #define SWAP_GESTOR_H
 
 #include <stdio.h>
-#ifndef SWAP_GESTOR_H
-#define SWAP_GESTOR_H
-
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <commons/string.h>

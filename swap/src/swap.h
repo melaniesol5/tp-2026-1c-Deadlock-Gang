@@ -1,6 +1,7 @@
 #ifndef SWAP_H
 #define SWAP_H
 
+#include "swap_gestor.h" 
 #include "inicializar_swap.h"
 
 t_config* swap_config;
