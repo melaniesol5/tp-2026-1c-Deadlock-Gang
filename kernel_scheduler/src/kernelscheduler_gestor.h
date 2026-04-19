@@ -22,6 +22,7 @@ extern char* PUERTO_KERNEL_MEMORY;
 extern char* PUERTO_ESCUCHA;
 
 // sockets
+extern int socket_kernel_memory;
 
 // variables globales
 extern t_config* kernelscheduler_config;
@@ -32,3 +33,4 @@ extern int socket_kernel_memory;
 extern int server_kernel_scheduler;
 
 #endif
+
