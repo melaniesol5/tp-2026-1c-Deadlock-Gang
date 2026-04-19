@@ -13,4 +13,6 @@ char* LOG_LEVEL;
 char* IP_KERNEL_SCHEDULER;
 char* PUERTO_KERNEL_SCHEDULER;
 
+int socket_kernel_scheduler;
+
 #endif

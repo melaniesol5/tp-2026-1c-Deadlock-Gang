@@ -22,4 +22,6 @@ extern t_config* io_config;
 extern t_log* io_logger;
 extern t_log* io_debug_logger;
 
+extern int socket_kernel_scheduler;
+
 #endif
