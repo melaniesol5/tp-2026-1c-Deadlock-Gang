@@ -3,10 +3,9 @@
 
 #include "inicializar_swap.h"
 
-// variables globales
 t_config* swap_config;
-t_log* swap_logger;
-t_log* swap_debug_logger;
+t_log*    swap_logger;
+t_log*    swap_debug_logger;
 
 char* LOG_LEVEL;
 char* SWAP_FILE_PATH;
