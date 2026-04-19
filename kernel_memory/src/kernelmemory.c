@@ -1,4 +1,5 @@
 #include "kernelmemory.h"
+#include "kernelmemory_swap.h"  
 
 
  void *aceptar_conexion_scheduler(void *arg)
