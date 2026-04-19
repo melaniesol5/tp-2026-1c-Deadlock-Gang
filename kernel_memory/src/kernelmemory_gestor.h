@@ -26,7 +26,7 @@ extern int INSTRUCTION_DELAY;
 extern int COMPACTION_DELAY;
 extern char* SCRIPTS_BASEPATH;
 extern char* PUERTO_ESCUCHA;
-Extern int BLOCK_SIZE;
+extern int BLOCK_SIZE;
 
 extern int socket_kernel_memory;
 extern int server_kernel_memory;
