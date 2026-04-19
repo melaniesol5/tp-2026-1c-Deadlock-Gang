@@ -3,6 +3,7 @@
 
 #include "kernelscheduler_gestor.h"
 #include "inicializar_kernelscheduler.h"
+#include "kernelscheduler_io.h"
 
 // variables globales
 t_config* kernelscheduler_config;
@@ -19,4 +20,5 @@ char* PUERTO_KERNEL_MEMORY;
 char* PUERTO_ESCUCHA;
 
 int socket_kernel_memory;
+int server_kernel_scheduler;
 #endif

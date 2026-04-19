@@ -3,8 +3,8 @@
 
 #include "kernelmemory_gestor.h"
 
-void inicializar_kernelmemory(char* path_config);
+void inicializar_kernelmemory(char* archivo_config);
 void inicializar_logs();
-void inicializar_config();
+void inicializar_config(char* archivo_config);
 
 #endif
