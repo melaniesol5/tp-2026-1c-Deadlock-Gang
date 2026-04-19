@@ -1,5 +1,4 @@
 #include "inicializar_kernelscheduler.h"
-#include "kernelscheduler_gestor.h" 
 
 void inicializar_kernelscheduler(char *archivo_config)
 {
