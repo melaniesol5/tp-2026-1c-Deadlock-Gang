@@ -2,7 +2,7 @@
 
 int main(int argc, char *argv[])
 {
-     if (argc < 2) {
+    if (argc < 2) {
         fprintf(stderr, "Uso: %s [archivo_config]\n", argv[0]);
         exit(EXIT_FAILURE);
     }
@@ -37,22 +37,23 @@ int main(int argc, char *argv[])
     return NULL;
 }
 
-void* aceptar_conexiones_cpu(void* arg) { return NULL; }
-void* aceptar_conexiones_memory_stick(void* arg) { return NULL; }
-void* atender_swap(void* arg) { return NULL; }
+    void* aceptar_conexiones_cpu(void* arg) { return NULL; }
+    void* aceptar_conexiones_memory_stick(void* arg) { return NULL; }
+    void* atender_swap(void* arg) { return NULL; }
 
-void* aceptar_conexion_swap(void* arg)
-{
-    while (1)
+    void* aceptar_conexion_swap(void* arg)
     {
-        int *socket_cliente_swap = malloc(sizeof(int));
-        *socket_cliente_swap = esperar_cliente(server_kernel_memory, kernel_memory_logger, "swap");
-        handshake_servidor(*socket_cliente_swap);
+        while (1)
+        {
+            int *socket_cliente_swap = malloc(sizeof(int));
+            *socket_cliente_swap = esperar_cliente(server_kernel_memory, kernel_memory_logger, "swap");
+            handshake_servidor(*socket_cliente_swap);
 
-        pthread_t hilo_swap;
-        pthread_create(&hilo_swap, NULL, atender_swap, socket_cliente_swap);
-        pthread_detach(hilo_swap);
+            pthread_t hilo_swap;
+            pthread_create(&hilo_swap, NULL, atender_swap, socket_cliente_swap);
+            pthread_detach(hilo_swap);
+        }
+        return NULL;
+
     }
-    return NULL;
-
 }
