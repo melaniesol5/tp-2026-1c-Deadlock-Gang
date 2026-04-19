@@ -25,14 +25,35 @@ int crear_conexion(char *ip, char *puerto)
 	return socket_cliente;
 }
 
+void handshake_cliente(int socket_cliente, t_log *logger)
+{
+	int32_t handshake = 1;
+	int32_t resultOk = 0;
 
+	send(socket_cliente, &handshake, sizeof(int32_t), 0);
+	recv(socket_cliente, &handshake, sizeof(int32_t), MSG_WAITALL);
+
+	if(handshake == resultOk)
+	{
+		log_info(logger, "Handshake cliente exitoso");
+	}
+	else
+	{
+		log_error(logger, "Handshake cliente fallido");
+	}
+}
 
 int esperar_cliente(int socket_servidor, t_log *un_log, char *mensaje)
 {
-    struct sockaddr_in dir_cliente;
+	struct sockaddr_in dir_cliente;
     socklen_t tam_dir = sizeof(struct sockaddr_in);
 
     int socket_cliente = accept(socket_servidor, (struct sockaddr*) &dir_cliente, &tam_dir);
+	
+	if (socket_cliente == -1) {
+    log_error(un_log, "Error al aceptar cliente: %s", mensaje);
+    return -1;
+}
     log_trace(un_log, "Cliente conectado: %s", mensaje);
 
     return socket_cliente;
@@ -70,11 +91,11 @@ int iniciar_servidor(char *puerto, t_log *un_log, char *mensaje_server)
 void handshake_servidor(int socket_conexion)
 {
 	int32_t handshake;
-	int32_t resultOk = 0;
+	int32_t resultOk = 1;
 	int32_t resultError = -1;
 
 	recv(socket_conexion, &handshake, sizeof(int32_t), MSG_WAITALL);
-	if (handshake == 1)
+	if (handshake == resultOk)
 	{
 		send(socket_conexion, &resultOk, sizeof(int32_t), 0);
 	}
