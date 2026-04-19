@@ -1,10 +1,10 @@
 #include <unistd.h>
 #include "inicializar_swap.h"
 
-void inicializar_swap()
+void inicializar_swap(char *archivo_config)
 {
     inicializar_logs();
-    inicializar_config();
+    inicializar_config(archivo_config);
     inicializar_swap_file();
 }
 
@@ -14,7 +14,7 @@ void inicializar_logs()
     swap_debug_logger = log_create("swap.log", "CL_LOG", true, LOG_LEVEL_DEBUG);
 }
 
-void inicializar_config()
+void inicializar_config(char *archivo_config)
 {
     swap_config = config_create("./src/config/swap.config");
     LOG_LEVEL = config_get_string_value(swap_config, "LOG_LEVEL");
