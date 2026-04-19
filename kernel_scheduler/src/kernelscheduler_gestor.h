@@ -4,7 +4,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <sys/socket.h>
 #include <commons/string.h>
 #include <commons/log.h>
 #include <commons/config.h>

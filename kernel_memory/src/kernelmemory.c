@@ -29,7 +29,14 @@ int main(int argc, char *argv[])
     pthread_create(&hilo_swap, NULL, aceptar_conexion_swap, NULL);
     pthread_join(hilo_swap, NULL);
     
-    
+    void *aceptar_conexion_scheduler(void *arg)
+{
+    int socket_scheduler = esperar_cliente(server_kernel_memory, kernel_memory_logger, "Kernel Scheduler");
+    handshake_servidor(socket_scheduler);
+    log_info(kernel_memory_logger, "## Kernel Scheduler conectado");
+    return NULL;
+}
+
     void *aceptar_conexiones_swap(void *socket)
     {
     while (1)

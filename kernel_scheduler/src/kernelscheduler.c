@@ -18,16 +18,7 @@ int main(int argc, char *argv[])
     }
     log_info(kernelscheduler_logger, "## Conectado a Kernel Memory");
 
-    // Handshake: el cliente manda 1, espera recibir 0 si todo OK
-    int32_t handshake = 1;
-    send(socket_kernel_memory, &handshake, sizeof(int32_t), 0);
-    int32_t respuesta;
-    recv(socket_kernel_memory, &respuesta, sizeof(int32_t), MSG_WAITALL);
-    if (respuesta != 0) {
-        log_error(kernelscheduler_logger, "Handshake con Kernel Memory fallido");
-        exit(EXIT_FAILURE);
-    }
-    log_info(kernelscheduler_logger, "## Handshake con Kernel Memory OK");
+    handshake_cliente(socket_kernel_memory, kernelscheduler_logger);
 
     return 0;
 }
