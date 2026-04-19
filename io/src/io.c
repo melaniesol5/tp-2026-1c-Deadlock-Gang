@@ -19,3 +19,4 @@ int main(int argc, char *argv[]) {
     log_destroy(io_logger);
     config_destroy(io_config);
     return 0;
+}
