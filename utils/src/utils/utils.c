@@ -99,7 +99,8 @@ void handshake_servidor(int socket_conexion)
 	printf("handshake recibido en servidor: %d\n", handshake);
 	if (handshake == resultOk)
 	{
-		send(socket_conexion, &resultOk, sizeof(int32_t), 0);
+		int r =send(socket_conexion, &resultOk, sizeof(int32_t), 0);
+		printf("servidor mando 0, resultado send: %d\n", r);
 	}
 	else
 	{
