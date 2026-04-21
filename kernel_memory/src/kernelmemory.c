@@ -10,7 +10,36 @@
 }
 
 void* aceptar_conexiones_cpu(void* arg) { return NULL; }
-void* aceptar_conexiones_memory_stick(void* arg) { return NULL; }
+
+void* atender_memory_stick(void* arg)
+{
+    int socket_ms = *(int*)arg;
+    free(arg);
+
+    (void)socket_ms;
+    //leer,escribir
+    return NULL;
+}
+
+
+void* aceptar_conexiones_memory_stick(void* arg) 
+{
+    {
+        while (1)
+        {
+        int *socket_cliente_ms = malloc(sizeof(int));
+        *socket_cliente_ms = esperar_cliente(server_kernel_memory, kernel_memory_logger, "memory stick");
+        handshake_servidor(*socket_cliente_ms);
+
+        pthread_t hilo_ms;
+        pthread_create(&hilo_ms, NULL, atender_memory_stick, socket_cliente_ms);
+        pthread_detach(hilo_ms);
+        }
+        
+    }
+    return NULL; 
+}
+
 void* atender_swap(void* arg) { return NULL; }
 
 void* aceptar_conexion_swap(void* arg)

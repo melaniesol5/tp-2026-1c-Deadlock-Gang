@@ -14,7 +14,7 @@ void* atender_cpu(void* arg) {
 void* aceptar_conexiones_cpu(void* arg) {
     while (1) {
         int* socket_cliente_cpu = malloc(sizeof(int));
-        *socket_cliente_cpu = esperar_cliente(server_master, memorystick_logger, "cpu");
+        *socket_cliente_cpu = esperar_cliente(server_memory_stick, memorystick_logger, "cpu");
         handshake_servidor(*socket_cliente_cpu);
 
         pthread_t hilo_cpu;
@@ -26,15 +26,15 @@ void* aceptar_conexiones_cpu(void* arg) {
 
 int main(int argc, char* argv[])
 {
-    if (argc < 2) {
-        printf("Error: Falta el parámetro de tamaño de memoria.\n");
-        printf("Uso correcto: ./memory_stick <tamaño_en_bytes>\n");
+    if (argc < 3) {
+        printf("Error: Faltan parámetros.\n");
+        printf("Uso correcto: ./memory_stick <archivo_config> <tamaño_en_bytes>\n");
         return EXIT_FAILURE;
     }
-    
-    int tamano_memoria = atoi(argv[1]);
 
-    inicializar_memorystick();
+    inicializar_memorystick(argv[1]);
+
+    int tamano_memoria = atoi(argv[2]);
 
     memoria_principal = malloc(tamano_memoria);
     if (memoria_principal == NULL) {
@@ -45,15 +45,15 @@ int main(int argc, char* argv[])
 
     conexion_kernel_memory = crear_conexion(IP_KERNEL_MEMORY, PUERTO_KERNEL_MEMORY);
     if (conexion_kernel_memory != -1) {
+        handshake_cliente(conexion_kernel_memory, memorystick_logger); 
         log_info(memorystick_logger, "## Conectado a Kernel Memory");
     } else {
-        log_error(memorystick_logger, "No se pudo conectar a Kernel Memory. Revisa si está levantado.");
+        log_error(memorystick_logger, "No se pudo conectar a Kernel Memory.");
     }
 
-    server_master = iniciar_servidor(PUERTO_ESCUCHA, memorystick_logger, "Memory Stick iniciado");
-    // (Uso de variables globales para evitar warnings temporales si no se usan más abajo)
+    server_memory_stick = iniciar_servidor(PUERTO_ESCUCHA, memorystick_logger, "Memory Stick iniciado");
     (void)LOG_LEVEL; (void)MEMORY_DELAY; (void)memorystick_debug_logger;
-    
+
     log_info(memorystick_logger, "Memory Stick escuchando peticiones de CPU en el puerto %s...", PUERTO_ESCUCHA);
 
     pthread_t hilo_cpus;
