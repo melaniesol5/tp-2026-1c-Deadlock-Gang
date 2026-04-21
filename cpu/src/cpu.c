@@ -1,55 +1,63 @@
 #include "cpu.h"
 #include <pthread.h>
 
-//la función del hilo
+// Variables globales
+int socket_kernel_scheduler;
+int socket_kernel_memory;
+
+// Función para limpiar todo antes de salir
+void terminar_programa() {
+    log_destroy(cpu_logger);
+    log_destroy(cpu_debug_logger);
+    config_destroy(cpu_config);
+    free(LOG_LEVEL);
+}
+
 void* hilo_conexion_cliente(void* args) {
     t_conexion_args* datos = (t_conexion_args*) args;
-    
-    log_info(cpu_logger, "Intentando conectar con %s en %s:%s", datos->nombre_modulo, datos->ip, datos->puerto);
+    log_info(cpu_logger, "Intentando conectar con %s...", datos->nombre_modulo);
 
     datos->socket_resultado = crear_conexion(datos->ip, datos->puerto);
 
     if (datos->socket_resultado == -1) {
-        log_error(cpu_logger, "Error al conectar con el módulo %s", datos->nombre_modulo);
-    } else {
-        log_info(cpu_logger, "Conexión exitosa con %s (Socket: %d)", datos->nombre_modulo, datos->socket_resultado);
+        log_error(cpu_logger, "Error al conectar con %s", datos->nombre_modulo);
+        terminar_programa();
+        exit(EXIT_FAILURE);
     }
+    
+    handshake_cliente(datos->socket_resultado, cpu_logger);
+    log_info(cpu_logger, "Conexión exitosa con %s (Socket: %d)", datos->nombre_modulo, datos->socket_resultado);
 
     return NULL;
 }
 
-int main()
-{
-    inicializar_cpu();
+int main(int argc, char* argv[]) {
+    char* path_config = (argc > 1) ? argv[1] : "./src/config/cpu.config";
+    inicializar_cpu(path_config);
 
-    pthread_t hilos[3];
-    t_conexion_args args[3];
+    t_conexion_args args_kernel, args_memoria;
 
-    // Datos (revisar puertos...)
-    char* nombres[] = {"KERNEL_SCHEDULER", "KERNEL_MEMORY", "MEMORY_STICK"};
-    char* ips[] = {"127.0.0.1", "127.0.0.1", "127.0.0.1"}; 
-    char* puertos[] = {"8001", "8002", "8003"}; 
+    // Conexión al KERNEL_SCHEDULER
+    args_kernel.nombre_modulo = "KERNEL_SCHEDULER";
+    args_kernel.ip = config_get_string_value(cpu_config, "IP_KERNEL_SCHEDULER");
+    args_kernel.puerto = config_get_string_value(cpu_config, "PUERTO_KERNEL_SCHEDULER");
+    hilo_conexion_cliente(&args_kernel);
+    socket_kernel_scheduler = args_kernel.socket_resultado;
 
-    for (int i = 0; i < 3; i++) {
-        args[i].nombre_modulo = nombres[i];
-        args[i].ip = ips[i];
-        args[i].puerto = puertos[i];
-
-        pthread_create(&hilos[i], NULL, hilo_conexion_cliente, &args[i]);
-    }
-
-    // Esperar a que los 3 hilos conecten
-    for (int i = 0; i < 3; i++) {
-        pthread_join(hilos[i], NULL);
-    }
-    
+    // Conexión a KERNEL_MEMORY
+    args_memoria.nombre_modulo = "KERNEL_MEMORY";
+    args_memoria.ip = config_get_string_value(cpu_config, "IP_KERNEL_MEMORY");
+    args_memoria.puerto = config_get_string_value(cpu_config, "PUERTO_KERNEL_MEMORY");
+    hilo_conexion_cliente(&args_memoria);
+    socket_kernel_memory = args_memoria.socket_resultado;
 
     log_info(cpu_logger, "CPU lista para trabajar.");
 
-    while (true)
-    {
-        // Aquí iría la lógica principal de la CPU
+    while (1) { 
+        // instruccionees CPU
+        break;
     }
 
+    terminar_programa();
     return 0;
 }

@@ -12,6 +12,9 @@ int crear_conexion(char *ip, char *puerto)
 	hints.ai_flags = AI_PASSIVE;
 
 	errores = getaddrinfo(ip, puerto, &hints, &server_info);
+	if(errores!=0){
+		return -1;
+	}
 
 	int socket_cliente;
 	socket_cliente = socket(server_info->ai_family,
@@ -19,6 +22,9 @@ int crear_conexion(char *ip, char *puerto)
 							server_info->ai_protocol);
 	
 	errores = connect(socket_cliente, server_info->ai_addr, server_info->ai_addrlen);
+	if(errores!=0){
+		return -1;
+	}
 
 	freeaddrinfo(server_info);
 

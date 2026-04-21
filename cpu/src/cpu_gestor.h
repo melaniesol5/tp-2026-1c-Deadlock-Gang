@@ -9,21 +9,20 @@
 #include <commons/config.h>
 #include <utils/utils.h>
 
-// archivos de configuracion
 extern char* LOG_LEVEL;
 
-// sockets
+extern int socket_kernel_scheduler;
+extern int socket_kernel_memory;
+
 typedef struct {
     char* nombre_modulo;
     char* ip;
     char* puerto;
-    int socket_resultado; // Para guardar el socket una vez conectado
+    int socket_resultado;
 } t_conexion_args;
 
-// Prototipo de la función que ejecutará cada hilo
 void* hilo_conexion_cliente(void* args);
 
-// variables globales
 extern t_config* cpu_config;
 extern t_log* cpu_logger;
 extern t_log* cpu_debug_logger;
