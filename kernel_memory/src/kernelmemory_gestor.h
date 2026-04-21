@@ -4,12 +4,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <pthread.h>
 #include <commons/string.h>
 #include <commons/log.h>
 #include <commons/config.h>
-#include <pthread.h>
-#include <utils/utils.h>
+#include "utils/utils.h"
 
 extern t_log* kernel_memory_debug_logger;
 extern t_log* kernel_memory_logger;

@@ -23,5 +23,4 @@ void inicializar_config(char *archivo_config)
     COMPACTION_DELAY = config_get_int_value(kernel_memory_config, "COMPACTION_DELAY");
     SCRIPTS_BASEPATH = config_get_string_value(kernel_memory_config, "SCRIPTS_BASEPATH");
     PUERTO_ESCUCHA = config_get_string_value(kernel_memory_config, "PUERTO_ESCUCHA");
-    BLOCK_SIZE = config_get_int_value(kernel_memory_config, "BLOCK_SIZE");
 }
