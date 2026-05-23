@@ -12,6 +12,9 @@ int crear_conexion(char *ip, char *puerto)
 	hints.ai_flags = AI_PASSIVE;
 
 	errores = getaddrinfo(ip, puerto, &hints, &server_info);
+	if(errores!=0){
+		return -1;
+	}
 
 	int socket_cliente;
 	socket_cliente = socket(server_info->ai_family,
@@ -19,6 +22,9 @@ int crear_conexion(char *ip, char *puerto)
 							server_info->ai_protocol);
 	
 	errores = connect(socket_cliente, server_info->ai_addr, server_info->ai_addrlen);
+	if(errores!=0){
+		return -1;
+	}
 
 	freeaddrinfo(server_info);
 
@@ -106,4 +112,14 @@ void handshake_servidor(int socket_conexion)
 	{
 		send(socket_conexion, &resultError, sizeof(int32_t), 0);
 	}
+}
+
+int recibir_operacion(int socket_cliente)
+{
+	int cod_op;
+	if(recv(socket_cliente, &cod_op, size_of(int), MSG_WAITALL) <= 0)
+	{
+		return -1;
+	}
+	return cod_op;
 }
