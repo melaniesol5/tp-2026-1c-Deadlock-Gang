@@ -24,4 +24,9 @@ extern t_log* io_debug_logger;
 
 extern int socket_kernel_scheduler;
 
+void *atender_scheduler(void *arg);
+void atender_sleep(int socket, uint32_t pid);
+void atender_stdout(int socket, uint32_t pid);
+void atender_stdin(int socket, uint32_t pid);
+
 #endif
