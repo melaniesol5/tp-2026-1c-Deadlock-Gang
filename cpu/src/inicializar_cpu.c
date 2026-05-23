@@ -1,16 +1,22 @@
 #include "inicializar_cpu.h"
 
-char* LOG_LEVEL; 
+void inicializar_cpu(char *archivo_config) {
+     inicializar_logs();
+    inicializar_config(archivo_config);
+}
 
-void inicializar_cpu(char* path) {
-    cpu_config = config_create(path);
-    if (cpu_config == NULL) {
-        perror("No se encontró el archivo de configuración");
-        exit(EXIT_FAILURE);
-    }
+void inicializar_logs()
+{
+    cpu_logger = log_create("cpu.log", "CL_LOG", true, LOG_LEVEL_INFO);
+    io_debug_logger = log_create("cpu.log", "CL_LOG", true, LOG_LEVEL_DEBUG);
+}
 
-    LOG_LEVEL = strdup(config_get_string_value(cpu_config, "LOG_LEVEL"));
-    
-    cpu_logger = log_create("cpu.log", "CPU_MAIN", true, log_level_from_string(LOG_LEVEL));
-    cpu_debug_logger = log_create("cpu_debug.log", "CPU_DEBUG", true, log_level_from_string("DEBUG"));
+void inicializar_config(char *archivo_config)
+{
+    cpu_config = config_create(archivo_config);
+    LOG_LEVEL = config_get_string_value(cpu_config, "LOG_LEVEL");
+    IP_KERNEL_SCHEDULER = config_get_string_value(io_config, "IP_KERNEL_SCHEDULER");
+    PUERTO_KERNEL_SCHEDULER = config_get_string_value(io_config, "PUERTO_KERNEL_SCHEDULER");
+    IP_KERNEL_MEMORY = config_get_string_value(io_config, "IP_KERNEL_MEMORY");
+    PUERTO_KERNEL_MEMORY = config_get_string_value(io_config, "PUERTO_KERNEL_MEMORY");
 }
