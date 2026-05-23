@@ -113,3 +113,13 @@ void handshake_servidor(int socket_conexion)
 		send(socket_conexion, &resultError, sizeof(int32_t), 0);
 	}
 }
+
+int recibir_operacion(int socket_cliente)
+{
+	int cod_op;
+	if(recv(socket_cliente, &cod_op, size_of(int), MSG_WAITALL) <= 0)
+	{
+		return -1;
+	}
+	return cod_op;
+}
