@@ -4,8 +4,9 @@
 #include "kernelscheduler_gestor.h"
 #include "inicializar_kernelscheduler.h"
 #include "kernelscheduler_io.h"
+#include "planificador_ks.h"
 
-// variables globales
+// config
 t_config* kernelscheduler_config;
 t_log* kernelscheduler_logger;
 t_log* kernelscheduler_debug_logger;
@@ -21,4 +22,30 @@ char* PUERTO_ESCUCHA;
 
 int socket_kernel_memory;
 int server_kernel_scheduler;
+
+t_list *cola_new;
+t_list *colas_ready[MAX_NIVELES_CMN];
+t_list *cola_exec;
+t_list *cola_block;
+t_list *cola_susp_block;
+t_list *cola_susp_ready;
+t_list *cola_exit;
+
+int        n_niveles_cmn;
+t_alg_cola algoritmos_colas[MAX_NIVELES_CMN];
+
+pthread_mutex_t mutex_new;
+pthread_mutex_t mutex_colas_ready[MAX_NIVELES_CMN];
+pthread_mutex_t mutex_exec;
+pthread_mutex_t mutex_block;
+pthread_mutex_t mutex_susp_block;
+pthread_mutex_t mutex_susp_ready;
+pthread_mutex_t mutex_exit;
+
+sem_t sem_new;
+sem_t sem_ready;
+sem_t sem_exec;
+sem_t sem_block;
+sem_t sem_exit;
+
 #endif
