@@ -114,6 +114,74 @@ void handshake_servidor(int socket_conexion)
 	}
 }
 
+
+t_paquete *crear_paquete(void) {
+    t_paquete *paquete = malloc(sizeof(t_paquete));
+    paquete->buffer = malloc(sizeof(t_buffer));
+    paquete->buffer->size = 0;
+    paquete->buffer->stream = NULL;
+    return paquete;
+}
+
+void crear_buffer(t_paquete *paquete) {
+    paquete->buffer = malloc(sizeof(t_buffer));
+    paquete->buffer->size = 0;
+    paquete->buffer->stream = NULL;
+}
+
+void agregar_a_paquete(t_paquete *paquete, void *valor, int tamanio) {
+    paquete->buffer->stream = realloc(paquete->buffer->stream,
+                                      paquete->buffer->size + tamanio);
+    memcpy(paquete->buffer->stream + paquete->buffer->size, valor, tamanio);
+    paquete->buffer->size += tamanio;
+}
+
+void *serializar_paquete(t_paquete *paquete, int bytes) {
+    void *magic = malloc(bytes);
+    int offset = 0;
+    memcpy(magic + offset, &(paquete->codigo_operacion), sizeof(int));
+    offset += sizeof(int);
+    memcpy(magic + offset, &(paquete->buffer->size), sizeof(int));
+    offset += sizeof(int);
+    memcpy(magic + offset, paquete->buffer->stream, paquete->buffer->size);
+    return magic;
+}
+
+void enviar_paquete(t_paquete *paquete, int socket_cliente) {
+    int bytes = sizeof(int) * 2 + paquete->buffer->size;
+    void *a_enviar = serializar_paquete(paquete, bytes);
+    send(socket_cliente, a_enviar, bytes, 0);
+    free(a_enviar);
+}
+
+void eliminar_paquete(t_paquete *paquete) {
+    free(paquete->buffer->stream);
+    free(paquete->buffer);
+    free(paquete);
+}
+
+void eliminar_buffer(t_buffer *buffer) {
+    free(buffer->stream);
+    free(buffer);
+}
+
+void *recibir_buffer(int *size, int socket_cliente) {
+    void *buffer;
+    recv(socket_cliente, size, sizeof(int), MSG_WAITALL);
+    buffer = malloc(*size);
+    recv(socket_cliente, buffer, *size, MSG_WAITALL);
+    return buffer;
+}
+
+t_buffer *recibir_buffer_sin_codigo(int socket_cliente) {
+    t_buffer *buffer = malloc(sizeof(t_buffer));
+    recv(socket_cliente, &buffer->size, sizeof(int), MSG_WAITALL);
+    buffer->stream = malloc(buffer->size);
+    recv(socket_cliente, buffer->stream, buffer->size, MSG_WAITALL);
+    return buffer;
+}
+
+
 int recibir_operacion(int socket_cliente)
 {
 	int cod_op;
