@@ -23,34 +23,33 @@ int main(int argc, char *argv[]) {
     return 0;
 }
 
-void* atender_scheduler(void *arg){
-    int socket = *(int *) arg;
-    free(arg);
+void* atender_scheduler(int *socket_kernel_scheduler){
+
 
     while(1){
         uint32_t pid;
-        if (recv(socket, &pid, sizeof(uint32_t), MSG_WAITALL) <= 0) {
+        if (recv(*socket_kernel_scheduler, &pid, sizeof(uint32_t), MSG_WAITALL) <= 0) {
             log_error(io_logger, "Scheduler desconectado");
             return NULL;
         }
-        int cod_op = recibir_operacion(socket);
+        int cod_op = recibir_operacion(*socket_kernel_scheduler);
         log_info(io_logger, "## PID: %d - Inicio de IO", pid); 
         switch (cod_op) {
             case SLEEP:
-                atender_sleep(socket, pid);
+                atender_sleep(*socket_kernel_scheduler, pid);
                 break;
             case STDIN:
-                atender_stdin(socket, pid);
+                atender_stdin(*socket_kernel_scheduler, pid);
                 break;
             case STDOUT:
-                atender_stdout(socket, pid);
+                atender_stdout(*socket_kernel_scheduler, pid);
                 break;
             case -1:
                 log_error(io_logger, "Error al recibir operación del Kernel Scheduler");
-                RETURN NULL;
+                return NULL;
             default:
                 log_warning(io_logger, "Operación desconocida recibida del Kernel Scheduler: %d", cod_op);
-                RETURN NULL;
+                return NULL;
         }
     }
     return NULL;
@@ -93,7 +92,7 @@ void atender_stdin(int socket, uint32_t pid){
     fgets(contenido, tamanio + 1, stdin);
     contenido[strcspn(contenido, "\n")] = '\0';
 
-    send(socket, &tamanio, sizeof(uint32_t), 0);
+    send(socket, contenido, tamanio, 0);
     free(contenido);
     log_info(io_logger, "## PID: %d - Fin de IO", pid);
 
