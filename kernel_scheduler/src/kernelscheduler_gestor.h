@@ -26,17 +26,6 @@ typedef enum {
     EXIT
 } t_estado_proceso; 
 
-// los registros
-typedef struct {
-    uint32_t PC;
-    uint32_t AX;
-    uint32_t BX;
-    uint32_t CX;
-    uint32_t DX;
-    uint32_t SI;
-    uint32_t DI;
-} t_registros_cpu;
-
 //el pcb
 typedef struct {
     uint32_t         pid;
@@ -55,10 +44,6 @@ typedef struct {
 
 #define MAX_NIVELES_CMN 10
 typedef enum { ALG_FIFO, ALG_RR } t_alg_cola;
-
-extern char* LOG_LEVEL;
-extern char* PLANIFICATION_ALGORITHM;
-extern char* QUEUES_ALGORITHMS;
 
 // archivos de configuracion
 extern char* LOG_LEVEL;
@@ -123,4 +108,3 @@ void   mover_pcb_entre_colas(t_list *cola_origen, pthread_mutex_t *mutex_origen,
 void   planificar(void);
 
 #endif
-
