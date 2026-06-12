@@ -31,9 +31,9 @@ typedef struct {
 } t_contexto;
 
 typedef enum {
-    SLEEP_OP   = 1,
-    STDIN_OP   = 2,
-    STDOUT_OP  = 3,
+    SLEEP   = 1,
+    STDIN  = 2,
+    STDOUT  = 3,
     DESPACHAR_PCB    = 4,  // KS → CPU: enviar PCB a ejecutar
     FIN_QUANTUM      = 5,  // CPU → KS: quantum agotado (RR)
     PROCESO_FINALIZO = 6,  // CPU → KS: EXIT syscall

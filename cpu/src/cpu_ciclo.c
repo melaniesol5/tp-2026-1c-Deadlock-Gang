@@ -52,7 +52,7 @@ void execute(char **tokens, t_contexto *ctx) {
     } else if (strcmp(tokens[0], "SLEEP") == 0) {
         // syscall → mandar al scheduler
         uint32_t tiempo = atoi(tokens[1]);
-        int cod = SLEEP_OP;
+        int cod = SLEEP;
         send(socket_kernel_scheduler, &cod, sizeof(int), 0);
         send(socket_kernel_scheduler, &ctx->pid, sizeof(uint32_t), 0);
         send(socket_kernel_scheduler, &tiempo, sizeof(uint32_t), 0);
