@@ -4,7 +4,8 @@
 #include "kernelmemory_gestor.h"
 #include "inicializar_kernelmemory.h"
 #include <pthread.h>              
-#include "kernelmemory_swap.h"   
+#include "kernelmemory_swap.h"
+#include "kernelmemory_cpu.h"   
 
 t_log* kernel_memory_debug_logger;
 t_log* kernel_memory_logger;

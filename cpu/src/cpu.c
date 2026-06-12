@@ -38,13 +38,13 @@ int main(int argc, char* argv[]) {
 
     // Conectar al Kernel Scheduler
     socket_kernel_scheduler = crear_conexion(IP_KERNEL_SCHEDULER, PUERTO_KERNEL_SCHEDULER);
-    handshake_cliente(socket_kernel_scheduler, io_logger);
-    log_info(io_logger, "## Conectado a Kernel Scheduler");
+    handshake_cliente(socket_kernel_scheduler, cpu_logger);
+    log_info(cpu_logger, "## Conectado a Kernel Scheduler");
 
     // Conectar al Kernel Memory
     socket_kernel_memory = crear_conexion(IP_KERNEL_MEMORY, PUERTO_KERNEL_MEMORY);
-    handshake_cliente(socket_kernel_memory, io_logger);
-    log_info(io_logger, "## Conectado a Kernel Memory");
+    handshake_cliente(socket_kernel_memory, cpu_logger);
+    log_info(cpu_logger, "## Conectado a Kernel Memory");
 
 
     // // Conexión al KERNEL_SCHEDULER
@@ -64,7 +64,25 @@ int main(int argc, char* argv[]) {
     // log_info(cpu_logger, "CPU lista para trabajar.");
 
     while (1) { 
-        // instruccionees CPU
+        uint32_t pid;
+        recv(socket_kernel_scheduler, &pid, sizeof(uint32_t), MSG_WAITALL);
+
+        int cod = FETCH_INSTRUCCION;
+        send(socket_kernel_memory, &cod, sizeof(int), 0);
+        send(socket_kernel_memory, &pid, sizeof(uint32_t), 0);
+
+         uint32_t pc = 0;
+        send(socket_kernel_memory, &pc, sizeof(uint32_t), 0);
+    
+        // 3. recibir instrucción
+        uint32_t tamanio;
+        recv(socket_kernel_memory, &tamanio, sizeof(uint32_t), MSG_WAITALL);
+        char *instruccion = malloc(tamanio);
+        recv(socket_kernel_memory, instruccion, tamanio, MSG_WAITALL);
+        
+        log_info(cpu_logger, "## PID: %d - FETCH - Program Counter: %d", pid, pc);
+        
+        free(instruccion);
         break;
     }
 

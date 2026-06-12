@@ -26,6 +26,10 @@ typedef enum {
     RTA_ESCRIBIR_MEM = 13, // Memory → KS: OK/ERROR
     IO_TERMINADO     = 14, // IO → KS: operación completada
     NUEVA_IO         = 15, // IO → KS: handshake de registro
+    FETCH_INSTRUCCION = 16, // CPU pide instrucción
+    RTA_FETCH         = 17, // Memory responde con instrucción
+    ESPACIO_LIBRE     = 18, // CPU/Scheduler pregunta cuánta memoria hay
+    RTA_ESPACIO_LIBRE = 19, // Memory responde con valor fijo (mock)
 } t_cod_op;
 
 typedef struct {
