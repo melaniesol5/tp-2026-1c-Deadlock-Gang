@@ -48,4 +48,11 @@ sem_t sem_exec;
 sem_t sem_block;
 sem_t sem_exit;
 
+t_list          *cpus_conectadas;
+pthread_mutex_t  mutex_cpus;
+sem_t            cpu_libre;
+bool             hubo_desalojo;
+pthread_mutex_t  mutex_hubo_desalojo;
+sem_t            sem_hubo_desalojo;
+
 #endif
