@@ -66,24 +66,10 @@ int main(int argc, char* argv[]) {
     while (1) { 
         uint32_t pid;
         recv(socket_kernel_scheduler, &pid, sizeof(uint32_t), MSG_WAITALL);
-
-        int cod = FETCH_INSTRUCCION;
-        send(socket_kernel_memory, &cod, sizeof(int), 0);
-        send(socket_kernel_memory, &pid, sizeof(uint32_t), 0);
-
-         uint32_t pc = 0;
-        send(socket_kernel_memory, &pc, sizeof(uint32_t), 0);
-    
-        // 3. recibir instrucción
-        uint32_t tamanio;
-        recv(socket_kernel_memory, &tamanio, sizeof(uint32_t), MSG_WAITALL);
-        char *instruccion = malloc(tamanio);
-        recv(socket_kernel_memory, instruccion, tamanio, MSG_WAITALL);
-        
-        log_info(cpu_logger, "## PID: %d - FETCH - Program Counter: %d", pid, pc);
-        
-        free(instruccion);
-        break;
+        t_contexto ctx;
+        ctx.pid = pid;
+        memset(&ctx.registros, 0, sizeof(t_registros_cpu));
+        ciclo_instruccion(&ctx);
     }
 
     terminar_programa();
