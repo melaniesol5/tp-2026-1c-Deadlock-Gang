@@ -3,7 +3,7 @@
 void conectar_a_kernel_memory()
 {
     socket_kernel_memory = crear_conexion(KERNEL_MEMORY_IP, KERNEL_MEMORY_PORT);
-    handshake_cliente(socket_kernel_memory, swap_logger);
+    handshake_cliente(socket_kernel_memory, swap_logger, MOD_SWAP);
 
     // Informar BLOCK_SIZE y SWAP_FILE_SIZE
     int32_t block_size = BLOCK_SIZE;

@@ -19,9 +19,11 @@ char* SUSPENSION_TIMEOUT;
 char* IP_KERNEL_MEMORY;
 char* PUERTO_KERNEL_MEMORY;
 char* PUERTO_ESCUCHA;
+char* PUERTO_INTERRUPCION;
 
 int socket_kernel_memory;
 int server_kernel_scheduler;
+int server_interrupt;
 
 t_list *cola_new;
 t_list *colas_ready[MAX_NIVELES_CMN];
@@ -54,5 +56,8 @@ sem_t            cpu_libre;
 bool             hubo_desalojo;
 pthread_mutex_t  mutex_hubo_desalojo;
 sem_t            sem_hubo_desalojo;
+
+t_list          *ios_conectadas;
+pthread_mutex_t  mutex_ios;
 
 #endif

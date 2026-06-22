@@ -1,68 +1,73 @@
 #include "kernelmemory.h"
-#include "kernelmemory_swap.h"  
+#include "kernelmemory_swap.h"
 
-
- void *aceptar_conexion_scheduler(void *arg)
-{
-    int socket_scheduler = esperar_cliente(server_kernel_memory, kernel_memory_logger, "Kernel Scheduler");
-    handshake_servidor(socket_scheduler);
-    log_info(kernel_memory_logger, "## Kernel Scheduler conectado");
-    return NULL;
-}
-
-void* aceptar_conexiones_cpu(void* arg) { return NULL; }
-
-void* atender_memory_stick(void* arg)
-{
-    int socket_ms = *(int*)arg;
+void *atender_scheduler(void *arg) {
+    int socket = *(int *)arg;
     free(arg);
-
-    (void)socket_ms;
-    //leer,escribir
+    log_info(kernel_memory_logger, "## Kernel Scheduler conectado");
+    // TODO: recv de CREAR_PROCESO y demás operaciones
+    (void)socket;
     return NULL;
 }
 
+void *atender_cpu(void *arg) {
+    int socket = *(int *)arg;
+    free(arg);
+    log_info(kernel_memory_logger, "## CPU conectada");
+    // TODO: recv de FETCH_INSTR, LEER_MEMORIA, ESCRIBIR_MEMORIA
+    (void)socket;
+    return NULL;
+}
 
-void* aceptar_conexiones_memory_stick(void* arg) 
-{
-    {
-        while (1)
-        {
-        int *socket_cliente_ms = malloc(sizeof(int));
-        *socket_cliente_ms = esperar_cliente(server_kernel_memory, kernel_memory_logger, "memory stick");
-        handshake_servidor(*socket_cliente_ms);
+void *atender_memory_stick(void *arg) {
+    int socket = *(int *)arg;
+    free(arg);
+    // TODO: leer/escribir
+    (void)socket;
+    return NULL;
+}
 
-        pthread_t hilo_ms;
-        pthread_create(&hilo_ms, NULL, atender_memory_stick, socket_cliente_ms);
-        pthread_detach(hilo_ms);
+// Loop unificado: acepta cualquier cliente, lee su tipo y rutea
+void *aceptar_conexiones(void *arg) {
+    (void)arg;
+    while (1) {
+        int *sock = malloc(sizeof(int));
+        *sock = esperar_cliente(server_kernel_memory, kernel_memory_logger, "cliente");
+        if (*sock == -1) { free(sock); continue; }
+
+        int mod_id = handshake_servidor(*sock);
+        if (mod_id < 0) {
+            log_error(kernel_memory_logger, "Handshake inválido — módulo desconocido");
+            close(*sock); free(sock); continue;
         }
-        
-    }
-    return NULL; 
-}
 
-void* atender_swap(void* arg) { return NULL; }
-
-void* aceptar_conexion_swap(void* arg)
-{
-    while(1)
-    {
-        int* socket_cliente_swap = malloc(sizeof(int));
-        *socket_cliente_swap = esperar_cliente(server_kernel_memory,
-                                               kernel_memory_logger,
-                                               "SWAP");
-        handshake_servidor(*socket_cliente_swap);
-    
-        pthread_t hilo_swap;
-        pthread_create(&hilo_swap, NULL, atender_swap, socket_cliente_swap);
-        pthread_detach(hilo_swap);
+        pthread_t hilo;
+        switch (mod_id) {
+            case MOD_KERNEL_SCHEDULER:
+                pthread_create(&hilo, NULL, atender_scheduler, sock);
+                pthread_detach(hilo);
+                break;
+            case MOD_CPU:
+                pthread_create(&hilo, NULL, atender_cpu, sock);
+                pthread_detach(hilo);
+                break;
+            case MOD_SWAP:
+                pthread_create(&hilo, NULL, atender_swap, sock);
+                pthread_detach(hilo);
+                break;
+            case MOD_MEMORY_STICK:
+                pthread_create(&hilo, NULL, atender_memory_stick, sock);
+                pthread_detach(hilo);
+                break;
+            default:
+                log_warning(kernel_memory_logger, "Módulo desconocido: %d", mod_id);
+                close(*sock); free(sock);
+        }
     }
     return NULL;
 }
 
-
-int main(int argc, char *argv[])
-{
+int main(int argc, char *argv[]) {
     if (argc < 2) {
         fprintf(stderr, "Uso: %s [archivo_config]\n", argv[0]);
         exit(EXIT_FAILURE);
@@ -70,14 +75,12 @@ int main(int argc, char *argv[])
 
     inicializar_kernelmemory(argv[1]);
 
-    // Levanta servidor y espera conexiones
     server_kernel_memory = iniciar_servidor(PUERTO_ESCUCHA, kernel_memory_logger, "Kernel Memory escuchando");
     log_info(kernel_memory_logger, "## Kernel Memory: servidor iniciado");
 
+    pthread_t hilo_aceptar;
+    pthread_create(&hilo_aceptar, NULL, aceptar_conexiones, NULL);
+    pthread_join(hilo_aceptar, NULL);
 
-
-    pthread_t hilo_swap;
-    pthread_create(&hilo_swap, NULL, aceptar_conexion_swap, NULL);
-    pthread_join(hilo_swap, NULL);
-    
+    return 0;
 }

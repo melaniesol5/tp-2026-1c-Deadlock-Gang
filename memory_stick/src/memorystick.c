@@ -15,7 +15,13 @@ void* aceptar_conexiones_cpu(void* arg) {
     while (1) {
         int* socket_cliente_cpu = malloc(sizeof(int));
         *socket_cliente_cpu = esperar_cliente(server_memory_stick, memorystick_logger, "cpu");
-        handshake_servidor(*socket_cliente_cpu);
+        if (*socket_cliente_cpu == -1) { free(socket_cliente_cpu); continue; }
+
+        int mod_id = handshake_servidor(*socket_cliente_cpu);
+        if (mod_id != MOD_CPU) {
+            log_error(memorystick_logger, "Handshake inválido o módulo desconocido");
+            close(*socket_cliente_cpu); free(socket_cliente_cpu); continue;
+        }
 
         pthread_t hilo_cpu;
         pthread_create(&hilo_cpu, NULL, atender_cpu, socket_cliente_cpu);
@@ -45,7 +51,7 @@ int main(int argc, char* argv[])
 
     conexion_kernel_memory = crear_conexion(IP_KERNEL_MEMORY, PUERTO_KERNEL_MEMORY);
     if (conexion_kernel_memory != -1) {
-        handshake_cliente(conexion_kernel_memory, memorystick_logger); 
+        handshake_cliente(conexion_kernel_memory, memorystick_logger, MOD_MEMORY_STICK); 
         log_info(memorystick_logger, "## Conectado a Kernel Memory");
     } else {
         log_error(memorystick_logger, "No se pudo conectar a Kernel Memory.");

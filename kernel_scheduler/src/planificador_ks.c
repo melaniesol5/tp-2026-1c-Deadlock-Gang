@@ -249,19 +249,17 @@ void dispatch_pcb_a_cpu(t_pcb *pcb, t_cpu_conexion *cpu) {
                            cola_exec, &mutex_exec,
                            pcb, EXEC);
 
-    t_paquete *paquete = crear_paquete();
-    paquete->codigo_operacion = DESPACHAR_PCB;
-    agregar_a_paquete(paquete, &pcb->pid,            sizeof(uint32_t));
-    agregar_a_paquete(paquete, &pcb->registros.PC,   sizeof(uint32_t));
-    agregar_a_paquete(paquete, &pcb->registros.AX,   sizeof(uint32_t));
-    agregar_a_paquete(paquete, &pcb->registros.BX,   sizeof(uint32_t));
-    agregar_a_paquete(paquete, &pcb->registros.CX,   sizeof(uint32_t));
-    agregar_a_paquete(paquete, &pcb->registros.DX,   sizeof(uint32_t));
-    agregar_a_paquete(paquete, &pcb->registros.SI,   sizeof(uint32_t));
-    agregar_a_paquete(paquete, &pcb->registros.DI,   sizeof(uint32_t));
-    agregar_a_paquete(paquete, &pcb->nivel_cmn,      sizeof(int));
-    enviar_paquete(paquete, cpu->socket_cpu);
-    eliminar_paquete(paquete);
+    int cod = DESPACHAR_PCB;
+    send(cpu->socket_cpu, &cod,               sizeof(int),      0);
+    send(cpu->socket_cpu, &pcb->pid,          sizeof(uint32_t), 0);
+    send(cpu->socket_cpu, &pcb->registros.PC, sizeof(uint32_t), 0);
+    send(cpu->socket_cpu, &pcb->registros.AX, sizeof(uint32_t), 0);
+    send(cpu->socket_cpu, &pcb->registros.BX, sizeof(uint32_t), 0);
+    send(cpu->socket_cpu, &pcb->registros.CX, sizeof(uint32_t), 0);
+    send(cpu->socket_cpu, &pcb->registros.DX, sizeof(uint32_t), 0);
+    send(cpu->socket_cpu, &pcb->registros.SI, sizeof(uint32_t), 0);
+    send(cpu->socket_cpu, &pcb->registros.DI, sizeof(uint32_t), 0);
+    send(cpu->socket_cpu, &pcb->nivel_cmn,   sizeof(int),      0);
 
     log_info(kernelscheduler_logger, "## (%d) Se envía proceso a CPU (socket %d)",
              pcb->pid, cpu->socket_cpu);
@@ -349,13 +347,15 @@ bool hay_que_replanificar(void) {
 }
 
 void enviar_interrupt_cpu(t_pcb *pcb, t_cpu_conexion *cpu) {
-    t_paquete *paquete = crear_paquete();
-    paquete->codigo_operacion = INTERRUPCION;
-    agregar_a_paquete(paquete, &pcb->pid, sizeof(uint32_t));
-    enviar_paquete(paquete, cpu->socket_cpu);
-    eliminar_paquete(paquete);
+    if (cpu->socket_interrupt == -1) {
+        log_error(kernelscheduler_logger,
+                  "## (%d) No se puede interrumpir: canal interrupt no conectado", pcb->pid);
+        return;
+    }
+    int cod = INTERRUPCION;
+    send(cpu->socket_interrupt, &cod, sizeof(int), 0);
 
     log_info(kernelscheduler_logger,
-             "## (%d) Interrupción enviada a CPU (socket %d)",
-             pcb->pid, cpu->socket_cpu);
+             "## (%d) Interrupción enviada a CPU (interrupt socket %d)",
+             pcb->pid, cpu->socket_interrupt);
 }

@@ -4,6 +4,8 @@
 #include "kernelscheduler_gestor.h"
 
 void *aceptar_conexion_io(void *arg);
-void *atender_io(void *socket_cliente);
+void *aceptar_interrupt_cpu(void *arg);
+void *atender_io(void *io_conexion);
+void *atender_cpu(void *cpu_conexion);
 
 #endif

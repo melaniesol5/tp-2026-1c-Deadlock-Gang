@@ -25,7 +25,8 @@ void inicializar_config(char *archivo_config)
     SUSPENSION_TIMEOUT = config_get_string_value(kernelscheduler_config, "SUSPENSION_TIMEOUT");
     IP_KERNEL_MEMORY = config_get_string_value(kernelscheduler_config, "IP_KERNEL_MEMORY");
     PUERTO_KERNEL_MEMORY = config_get_string_value(kernelscheduler_config, "PUERTO_KERNEL_MEMORY");
-    PUERTO_ESCUCHA = config_get_string_value(kernelscheduler_config, "PUERTO_ESCUCHA");
+    PUERTO_ESCUCHA      = config_get_string_value(kernelscheduler_config, "PUERTO_ESCUCHA");
+    PUERTO_INTERRUPCION = config_get_string_value(kernelscheduler_config, "PUERTO_INTERRUPCION");
 }
 
 void analizar_estado_colas(void)
@@ -62,6 +63,7 @@ void inicializar_colas_planificador(void)
     cola_susp_ready = list_create();
     cola_exit       = list_create();
     cpus_conectadas = list_create();
+    ios_conectadas  = list_create();
 
     for (int i = 0; i < n_niveles_cmn; i++) {
         colas_ready[i] = list_create();
@@ -74,8 +76,9 @@ void inicializar_colas_planificador(void)
     pthread_mutex_init(&mutex_susp_block, NULL);
     pthread_mutex_init(&mutex_susp_ready, NULL);
     pthread_mutex_init(&mutex_exit,       NULL);
-    pthread_mutex_init(&mutex_cpus,       NULL);
+    pthread_mutex_init(&mutex_cpus,          NULL);
     pthread_mutex_init(&mutex_hubo_desalojo, NULL);
+    pthread_mutex_init(&mutex_ios,           NULL);
 
 
     sem_init(&sem_new,          0, 0);

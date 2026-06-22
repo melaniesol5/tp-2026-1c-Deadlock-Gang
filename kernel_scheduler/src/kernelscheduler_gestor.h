@@ -46,12 +46,21 @@ typedef struct {
     int              quantum_restante;  // ms restantes del quantum RR activo
 } t_pcb;
 
-//conexión con CPU
+//conexión con CPU (dos canales: dispatch e interrupt)
 typedef struct {
-    int      socket_cpu;
+    int      socket_cpu;       // canal de dispatch (PCBs)
+    int      socket_interrupt; // canal exclusivo de interrupciones
+    uint32_t cpu_id;           // identificador único (PID del proceso CPU)
     bool     ocupada;
     uint32_t pid_ejecutando;
 } t_cpu_conexion;
+
+// conexión con IO
+typedef struct {
+    int      socket_io;
+    bool     ocupada;
+    uint32_t pid_atendiendo;
+} t_io_conexion;
 
 #define MAX_NIVELES_CMN 10
 typedef enum { ALG_FIFO, ALG_RR } t_alg_cola;
@@ -70,10 +79,12 @@ extern char* SUSPENSION_TIMEOUT;
 extern char* IP_KERNEL_MEMORY;
 extern char* PUERTO_KERNEL_MEMORY;
 extern char* PUERTO_ESCUCHA;
+extern char* PUERTO_INTERRUPCION;
 
 // sockets
 extern int socket_kernel_memory;
 extern int server_kernel_scheduler;
+extern int server_interrupt;
 
 // variables globales
 extern t_config* kernelscheduler_config;
@@ -111,6 +122,9 @@ extern sem_t            cpu_libre;
 extern bool             hubo_desalojo;
 extern pthread_mutex_t  mutex_hubo_desalojo;
 extern sem_t            sem_hubo_desalojo;
+
+extern t_list          *ios_conectadas;
+extern pthread_mutex_t  mutex_ios;
 
 //declaro planificación
 char  *estado_to_string(t_estado_proceso estado);

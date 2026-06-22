@@ -21,10 +21,9 @@ char* PUERTO_ESCUCHA;
 int SWAP_BLOCK_SIZE;
 
 int server_kernel_memory;
-void* aceptar_conexion_scheduler(void* arg);
-void* aceptar_conexiones_cpu(void* arg);
-void* aceptar_conexiones_memory_stick(void* arg);
-void* atender_memory_stick(void* arg);
-void* aceptar_conexion_swap(void* arg);
+void *aceptar_conexiones(void *arg);
+void *atender_scheduler(void *arg);
+void *atender_cpu(void *arg);
+void *atender_memory_stick(void *arg);
 
 #endif

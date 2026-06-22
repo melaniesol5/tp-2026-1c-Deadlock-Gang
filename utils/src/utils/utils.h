@@ -11,6 +11,15 @@
 #include <stdbool.h>
 
 typedef enum {
+    MOD_KERNEL_MEMORY    = 0,
+    MOD_KERNEL_SCHEDULER = 1,
+    MOD_CPU              = 2,
+    MOD_IO               = 3,
+    MOD_SWAP             = 4,
+    MOD_MEMORY_STICK     = 5,
+} t_modulo;
+
+typedef enum {
     SLEEP_OP   = 1,
     STDIN_OP   = 2,
     STDOUT_OP  = 3,
@@ -26,6 +35,11 @@ typedef enum {
     RTA_ESCRIBIR_MEM = 13, // Memory → KS: OK/ERROR
     IO_TERMINADO     = 14, // IO → KS: operación completada
     NUEVA_IO         = 15, // IO → KS: handshake de registro
+    SYSCALL_SLEEP        = 16, // CPU → KS: proceso emitió SLEEP (bloqueante)
+    CREAR_PROCESO        = 17, // KS → Memory: inicializar proceso con path
+    FETCH_INSTR          = 18, // CPU → Memory: pedir instrucción en PC
+    RTA_FETCH_INSTR      = 19, // Memory → CPU: string de instrucción
+    NUEVA_CPU_INTERRUPT  = 20, // CPU → KS: registro en el canal de interrupciones
 } t_cod_op;
 
 typedef struct {
@@ -41,8 +55,8 @@ typedef struct {
 int crear_conexion(char *ip, char *puerto);
 int iniciar_servidor(char *puerto, t_log *un_log, char *mensaje_server);
 int esperar_cliente(int socket_servidor, t_log *un_log, char *mensaje);
-void handshake_servidor(int socket_servidor);
-void handshake_cliente(int socket_conexion, t_log *logger);
+int  handshake_servidor(int socket_servidor);
+void handshake_cliente(int socket_conexion, t_log *logger, t_modulo tipo);
 
 t_paquete *crear_paquete(void);
 void       crear_buffer(t_paquete *paquete);

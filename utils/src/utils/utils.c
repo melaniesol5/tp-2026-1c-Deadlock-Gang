@@ -31,9 +31,9 @@ int crear_conexion(char *ip, char *puerto)
 	return socket_cliente;
 }
 
-void handshake_cliente(int socket_cliente, t_log *logger)
+void handshake_cliente(int socket_cliente, t_log *logger, t_modulo tipo)
 {
-	int32_t handshake = 1;
+	int32_t handshake = (int32_t)tipo;
 	int32_t resultOk = 0;
 
 	send(socket_cliente, &handshake, sizeof(int32_t), 0);
@@ -47,6 +47,7 @@ void handshake_cliente(int socket_cliente, t_log *logger)
 	else
 	{
 		log_error(logger, "Handshake cliente fallido");
+		exit(EXIT_FAILURE);
 	}
 }
 
@@ -95,22 +96,24 @@ int iniciar_servidor(char *puerto, t_log *un_log, char *mensaje_server)
     return socket_servidor;
 }
 
-void handshake_servidor(int socket_conexion)
+int handshake_servidor(int socket_conexion)
 {
 	int32_t handshake;
 	int32_t resultOk = 0;
-	int32_t resultError = -1;
+	int32_t resultError = 1;
 
 	recv(socket_conexion, &handshake, sizeof(int32_t), MSG_WAITALL);
 	printf("handshake recibido en servidor: %d\n", handshake);
-	if (handshake == 1)
+	if (handshake >= MOD_KERNEL_MEMORY && handshake <= MOD_MEMORY_STICK)
 	{
-		int r =send(socket_conexion, &resultOk, sizeof(int32_t), 0);
+		int r = send(socket_conexion, &resultOk, sizeof(int32_t), 0);
 		printf("servidor mando 0, resultado send: %d\n", r);
+		return handshake;
 	}
 	else
 	{
 		send(socket_conexion, &resultError, sizeof(int32_t), 0);
+		return -1;
 	}
 }
 
