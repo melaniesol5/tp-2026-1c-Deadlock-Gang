@@ -60,4 +60,7 @@ sem_t            sem_hubo_desalojo;
 t_list          *ios_conectadas;
 pthread_mutex_t  mutex_ios;
 
+t_list          *cola_pendientes_io;
+pthread_mutex_t  mutex_pendientes_io;
+
 #endif

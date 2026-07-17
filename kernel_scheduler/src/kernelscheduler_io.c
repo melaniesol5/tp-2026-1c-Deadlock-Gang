@@ -136,11 +136,6 @@ void *atender_io(void *arg) {
 
         log_info(kernelscheduler_logger, "## (%d) IO finalizado", pid);
 
-        pthread_mutex_lock(&mutex_ios);
-        io->ocupada        = false;
-        io->pid_atendiendo = 0;
-        pthread_mutex_unlock(&mutex_ios);
-
         // Mover proceso de BLOCK a READY
         t_pcb *pcb = NULL;
         pthread_mutex_lock(&mutex_block);
@@ -157,6 +152,32 @@ void *atender_io(void *arg) {
             sem_post(&sem_ready);
         } else {
             log_error(kernelscheduler_logger, "## (%d) PCB no encontrado en cola BLOCK", pid);
+        }
+
+        // Despachar el próximo pendiente si lo hay, o marcar IO como libre
+        pthread_mutex_lock(&mutex_pendientes_io);
+        t_io_pendiente *pendiente = NULL;
+        if (!list_is_empty(cola_pendientes_io)) {
+            pendiente = list_remove_by_index(cola_pendientes_io, 0);
+        }
+        pthread_mutex_unlock(&mutex_pendientes_io);
+
+        if (pendiente) {
+            pthread_mutex_lock(&mutex_ios);
+            io->ocupada        = true;
+            io->pid_atendiendo = pendiente->pid;
+            pthread_mutex_unlock(&mutex_ios);
+
+            send(socket, &pendiente->pid,    sizeof(uint32_t), 0);
+            send(socket, &pendiente->op,     sizeof(int),      0);
+            send(socket, &pendiente->tiempo, sizeof(uint32_t), 0);
+            log_info(kernelscheduler_logger, "## (%d) IO delegado desde cola pendiente", pendiente->pid);
+            free(pendiente);
+        } else {
+            pthread_mutex_lock(&mutex_ios);
+            io->ocupada        = false;
+            io->pid_atendiendo = 0;
+            pthread_mutex_unlock(&mutex_ios);
         }
     }
 
@@ -331,7 +352,14 @@ void *atender_cpu(void *arg) {
                     send(io_libre->socket_io, &tiempo, sizeof(uint32_t), 0);
                     log_info(kernelscheduler_logger, "## (%d) Sleep delegado a IO", pid);
                 } else {
-                    log_error(kernelscheduler_logger, "## (%d) No hay IO disponible", pid);
+                    t_io_pendiente *pendiente = malloc(sizeof(t_io_pendiente));
+                    pendiente->pid    = pid;
+                    pendiente->tiempo = tiempo;
+                    pendiente->op     = SLEEP_OP;
+                    pthread_mutex_lock(&mutex_pendientes_io);
+                    list_add(cola_pendientes_io, pendiente);
+                    pthread_mutex_unlock(&mutex_pendientes_io);
+                    log_warning(kernelscheduler_logger, "## (%d) No hay IO libre, encolado en espera", pid);
                 }
                 break;
             }
@@ -344,11 +372,12 @@ void *atender_cpu(void *arg) {
     pthread_mutex_lock(&mutex_cpus);
     cpu->ocupada        = false;
     cpu->pid_ejecutando = 0;
+    int socket_interrupt  = cpu->socket_interrupt;
+    cpu->socket_interrupt = -1;   // señal a otros hilos: canal cerrado
     list_remove_element(cpus_conectadas, cpu);
     pthread_mutex_unlock(&mutex_cpus);
-    // Cerrar ambos canales
+
     close(socket);
-    if (cpu->socket_interrupt != -1) close(cpu->socket_interrupt);
-    free(cpu);
+    if (socket_interrupt != -1) close(socket_interrupt);
     return NULL;
 }

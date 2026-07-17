@@ -21,6 +21,9 @@ char* PUERTO_ESCUCHA;
 int SWAP_BLOCK_SIZE;
 
 int server_kernel_memory;
+
+t_list          *procesos_en_memoria;
+pthread_mutex_t  mutex_procesos;
 void *aceptar_conexiones(void *arg);
 void *atender_scheduler(void *arg);
 void *atender_cpu(void *arg);

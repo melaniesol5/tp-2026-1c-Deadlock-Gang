@@ -5,6 +5,8 @@ void inicializar_kernelmemory(char *archivo_config)
 {
     inicializar_logs();
     inicializar_config(archivo_config);
+    procesos_en_memoria = list_create();
+    pthread_mutex_init(&mutex_procesos, NULL);
 }
 
 void inicializar_logs()

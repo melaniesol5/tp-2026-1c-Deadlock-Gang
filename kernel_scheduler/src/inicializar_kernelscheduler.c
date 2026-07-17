@@ -62,8 +62,9 @@ void inicializar_colas_planificador(void)
     cola_susp_block = list_create();
     cola_susp_ready = list_create();
     cola_exit       = list_create();
-    cpus_conectadas = list_create();
-    ios_conectadas  = list_create();
+    cpus_conectadas     = list_create();
+    ios_conectadas      = list_create();
+    cola_pendientes_io  = list_create();
 
     for (int i = 0; i < n_niveles_cmn; i++) {
         colas_ready[i] = list_create();
@@ -76,9 +77,10 @@ void inicializar_colas_planificador(void)
     pthread_mutex_init(&mutex_susp_block, NULL);
     pthread_mutex_init(&mutex_susp_ready, NULL);
     pthread_mutex_init(&mutex_exit,       NULL);
-    pthread_mutex_init(&mutex_cpus,          NULL);
-    pthread_mutex_init(&mutex_hubo_desalojo, NULL);
-    pthread_mutex_init(&mutex_ios,           NULL);
+    pthread_mutex_init(&mutex_cpus,           NULL);
+    pthread_mutex_init(&mutex_hubo_desalojo,  NULL);
+    pthread_mutex_init(&mutex_ios,            NULL);
+    pthread_mutex_init(&mutex_pendientes_io,  NULL);
 
 
     sem_init(&sem_new,          0, 0);

@@ -19,6 +19,15 @@ extern t_config* kernel_memory_config;
 #define OP_ESCRITURA_BLOQUE 1
 #define OP_LECTURA_BLOQUE 2
 
+typedef struct {
+    uint32_t  pid;
+    char    **instrucciones;
+    int       n_instrucciones;
+} t_proceso_memoria;
+
+extern t_list          *procesos_en_memoria;
+extern pthread_mutex_t  mutex_procesos;
+
 extern char* LOG_LEVEL;
 extern int SEGMENT_MAX_SIZE;
 extern char* ALLOCATION_STRATEGY;

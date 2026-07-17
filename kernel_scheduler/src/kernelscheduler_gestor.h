@@ -62,6 +62,13 @@ typedef struct {
     uint32_t pid_atendiendo;
 } t_io_conexion;
 
+// request de IO que no pudo delegarse porque no había IO libre
+typedef struct {
+    uint32_t pid;
+    uint32_t tiempo;
+    int      op;   // SLEEP_OP, STDIN_OP, STDOUT_OP
+} t_io_pendiente;
+
 #define MAX_NIVELES_CMN 10
 typedef enum { ALG_FIFO, ALG_RR } t_alg_cola;
 
@@ -125,6 +132,9 @@ extern sem_t            sem_hubo_desalojo;
 
 extern t_list          *ios_conectadas;
 extern pthread_mutex_t  mutex_ios;
+
+extern t_list          *cola_pendientes_io;
+extern pthread_mutex_t  mutex_pendientes_io;
 
 //declaro planificación
 char  *estado_to_string(t_estado_proceso estado);

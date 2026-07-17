@@ -94,8 +94,6 @@ void atender_stdin(int socket, uint32_t pid) {
     memset(contenido, '\0', tamanio + 1);
     fgets(contenido, tamanio + 1, stdin);
     contenido[strcspn(contenido, "\n")] = '\0';
-
-    send(socket, &tamanio, sizeof(uint32_t), 0);
     free(contenido);
 
     send(socket, &pid, sizeof(uint32_t), 0);

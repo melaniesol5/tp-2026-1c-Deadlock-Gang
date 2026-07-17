@@ -48,7 +48,11 @@ static char *fetch_instruccion(uint32_t pid, uint32_t pc) {
         return NULL;
     }
     int size;
-    return (char *)recibir_buffer(&size, socket_kernel_memory);
+    char *buf = (char *)recibir_buffer(&size, socket_kernel_memory);
+    if (!buf) return NULL;
+    buf = realloc(buf, size + 1);
+    buf[size] = '\0';
+    return buf;
 }
 
 static void ejecutar_set(t_contexto_cpu *ctx, const char *reg, uint32_t valor) {

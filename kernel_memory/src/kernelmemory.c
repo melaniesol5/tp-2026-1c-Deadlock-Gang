@@ -1,12 +1,70 @@
 #include "kernelmemory.h"
 #include "kernelmemory_swap.h"
 
+static t_proceso_memoria *buscar_proceso(uint32_t pid) {
+    for (int i = 0; i < list_size(procesos_en_memoria); i++) {
+        t_proceso_memoria *p = list_get(procesos_en_memoria, i);
+        if (p->pid == pid) return p;
+    }
+    return NULL;
+}
+
 void *atender_scheduler(void *arg) {
     int socket = *(int *)arg;
     free(arg);
     log_info(kernel_memory_logger, "## Kernel Scheduler conectado");
-    // TODO: recv de CREAR_PROCESO y demás operaciones
-    (void)socket;
+
+    while (1) {
+        int cod = recibir_operacion(socket);
+        if (cod <= 0) break;
+
+        if (cod != CREAR_PROCESO) {
+            log_warning(kernel_memory_logger, "Operación inesperada del scheduler: %d", cod);
+            continue;
+        }
+
+        int size;
+        void *buf = recibir_buffer(&size, socket);
+
+        uint32_t pid, len;
+        memcpy(&pid, buf,                    sizeof(uint32_t));
+        memcpy(&len, buf + sizeof(uint32_t), sizeof(uint32_t));
+        char *path = (char *)buf + 2 * sizeof(uint32_t);
+
+        char *full_path = malloc(strlen(SCRIPTS_BASEPATH) + strlen(path) + 2);
+        sprintf(full_path, "%s/%s", SCRIPTS_BASEPATH, path);
+
+        FILE *f = fopen(full_path, "r");
+        if (!f) {
+            log_error(kernel_memory_logger, "## PID: %d - No se pudo abrir %s", pid, full_path);
+            free(full_path);
+            free(buf);
+            continue;
+        }
+
+        char linea[512];
+        char **instrucciones = NULL;
+        int n = 0;
+        while (fgets(linea, sizeof(linea), f)) {
+            linea[strcspn(linea, "\n")] = '\0';
+            instrucciones = realloc(instrucciones, (n + 1) * sizeof(char *));
+            instrucciones[n++] = strdup(linea);
+        }
+        fclose(f);
+        free(full_path);
+        free(buf);
+
+        t_proceso_memoria *proc = malloc(sizeof(t_proceso_memoria));
+        proc->pid             = pid;
+        proc->instrucciones   = instrucciones;
+        proc->n_instrucciones = n;
+
+        pthread_mutex_lock(&mutex_procesos);
+        list_add(procesos_en_memoria, proc);
+        pthread_mutex_unlock(&mutex_procesos);
+
+        log_info(kernel_memory_logger, "## PID: %d - Proceso Creado", pid);
+    }
     return NULL;
 }
 
@@ -14,8 +72,90 @@ void *atender_cpu(void *arg) {
     int socket = *(int *)arg;
     free(arg);
     log_info(kernel_memory_logger, "## CPU conectada");
-    // TODO: recv de FETCH_INSTR, LEER_MEMORIA, ESCRIBIR_MEMORIA
-    (void)socket;
+
+    while (1) {
+        int cod = recibir_operacion(socket);
+        if (cod <= 0) break;
+
+        switch (cod) {
+            case FETCH_INSTR: {
+                int size;
+                void *buf = recibir_buffer(&size, socket);
+                uint32_t pid, pc;
+                memcpy(&pid, buf,                    sizeof(uint32_t));
+                memcpy(&pc,  buf + sizeof(uint32_t), sizeof(uint32_t));
+                free(buf);
+
+                usleep((useconds_t)INSTRUCTION_DELAY * 1000);
+
+                char *instruccion = NULL;
+                pthread_mutex_lock(&mutex_procesos);
+                t_proceso_memoria *proc = buscar_proceso(pid);
+                if (proc && pc < (uint32_t)proc->n_instrucciones)
+                    instruccion = proc->instrucciones[pc];
+                pthread_mutex_unlock(&mutex_procesos);
+
+                if (instruccion) {
+                    log_info(kernel_memory_logger,
+                             "## PID: %d - Obtener instrucción: %d - Instrucción: %s",
+                             pid, pc, instruccion);
+                    int ilen = (int)strlen(instruccion) + 1;
+                    t_paquete *pkt = crear_paquete();
+                    pkt->codigo_operacion = RTA_FETCH_INSTR;
+                    agregar_a_paquete(pkt, instruccion, ilen);
+                    enviar_paquete(pkt, socket);
+                    eliminar_paquete(pkt);
+                } else {
+                    log_error(kernel_memory_logger,
+                              "## PID: %d - PC=%d fuera de rango o proceso no encontrado", pid, pc);
+                    // Mandamos EXIT para que la CPU finalice el proceso limpiamente
+                    char *fin = "EXIT";
+                    int ilen = 5;
+                    t_paquete *pkt = crear_paquete();
+                    pkt->codigo_operacion = RTA_FETCH_INSTR;
+                    agregar_a_paquete(pkt, fin, ilen);
+                    enviar_paquete(pkt, socket);
+                    eliminar_paquete(pkt);
+                }
+                break;
+            }
+
+            case LEER_MEMORIA: {
+                int size;
+                void *buf = recibir_buffer(&size, socket);
+                uint32_t pid;
+                memcpy(&pid, buf, sizeof(uint32_t));
+                free(buf);
+                log_info(kernel_memory_logger, "## PID: %d - Lectura (mock OK)", pid);
+                uint8_t ok = 1;
+                t_paquete *pkt = crear_paquete();
+                pkt->codigo_operacion = RTA_LEER_MEMORIA;
+                agregar_a_paquete(pkt, &ok, sizeof(uint8_t));
+                enviar_paquete(pkt, socket);
+                eliminar_paquete(pkt);
+                break;
+            }
+
+            case ESCRIBIR_MEMORIA: {
+                int size;
+                void *buf = recibir_buffer(&size, socket);
+                uint32_t pid;
+                memcpy(&pid, buf, sizeof(uint32_t));
+                free(buf);
+                log_info(kernel_memory_logger, "## PID: %d - Escritura (mock OK)", pid);
+                uint8_t ok = 1;
+                t_paquete *pkt = crear_paquete();
+                pkt->codigo_operacion = RTA_ESCRIBIR_MEM;
+                agregar_a_paquete(pkt, &ok, sizeof(uint8_t));
+                enviar_paquete(pkt, socket);
+                eliminar_paquete(pkt);
+                break;
+            }
+
+            default:
+                log_warning(kernel_memory_logger, "Operación desconocida desde CPU: %d", cod);
+        }
+    }
     return NULL;
 }
 
